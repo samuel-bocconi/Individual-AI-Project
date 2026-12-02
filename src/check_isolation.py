@@ -10,7 +10,7 @@ from uuid import uuid4
 from prepare_olist import POLICY, ROOT, ROLES, digest
 
 PROBE = """
-import csv, json, os, socket, sys
+import csv, errno, json, os, socket, sys
 from pathlib import Path
 spec = json.load(sys.stdin)
 data = Path('/data')
@@ -24,22 +24,31 @@ for name, expected in spec['headers'].items():
 try:
     (data/'write-test').touch()
 except OSError as e:
-    import errno
     assert e.errno == errno.EROFS
 else:
     raise AssertionError('data mount writable')
 for forbidden in spec['forbidden']:
     assert not Path(forbidden).exists(), forbidden
-assert set(os.listdir('/sys/class/net')) == {'lo'}
+# IFF_UP identifies enabled interfaces. Linux can list idle tunnel devices.
+interfaces = {name:int(Path('/sys/class/net', name, 'flags').read_text(), 16)
+              for _, name in socket.if_nameindex()}
+enabled = sorted(name for name, flags in interfaces.items() if flags & 1)
+assert enabled == ['lo'], interfaces
+routes4 = Path('/proc/net/route').read_text().splitlines()[1:]
+routes6 = Path('/proc/net/ipv6_route').read_text().splitlines()
+assert all(line.split()[0] == 'lo' for line in routes4), routes4
+assert all(line.split()[-1] == 'lo' for line in routes6), routes6
 with socket.socket() as sock:
     sock.settimeout(1)
-    assert sock.connect_ex(('192.0.2.1', 443)) != 0
+    outbound_errno = sock.connect_ex(('192.0.2.1', 443))
+    assert outbound_errno == errno.ENETUNREACH, outbound_errno
 assert not any(k in os.environ for k in ('OPENAI_API_KEY','GITHUB_TOKEN','GH_TOKEN'))
 p = Path('/work/fresh-check')
 assert not p.exists()
 p.write_text('private scratch')
 print(json.dumps({'readable':sorted(spec['headers']), 'nonroot':True, 'read_only_data':True,
-                  'denied_paths':spec['forbidden'], 'network_interfaces':['lo'], 'fresh_scratch':True}))
+                  'denied_paths':spec['forbidden'], 'interface_flags':interfaces, 'enabled_interfaces':enabled,
+                  'ipv4_routes':routes4, 'ipv6_routes':routes6, 'outbound_errno':outbound_errno, 'fresh_scratch':True}))
 """
 
 

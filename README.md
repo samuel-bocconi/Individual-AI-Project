@@ -1,6 +1,6 @@
 # The Blind Men and the Elephant
 
-A university research project investigating how fragmented information, communication and auditing affect AI business analysis. The original Olist data and restricted views are prepared. See the [Stage 2 review](docs/stage-2.md) for the dataset inventory, evidence and pending live isolation check.
+A university research project investigating how fragmented information, communication and auditing affect AI business analysis. The original Olist data and restricted views are prepared. See the [Stage 2 review](docs/stage-2.md) for the dataset inventory, data-quality findings and verified worker isolation.
 
 Start with [the research plan](plan.md), [the development log](docs/development-log.md) and [the approved architecture](docs/stage-0.md). Standing instructions for developers are in [AGENTS.md](AGENTS.md).
 

@@ -23,3 +23,7 @@ Stage 1 review clarification: narrowed mistakes.md to confirmed experimental ana
 Researcher approved Stage 2. Downloaded the official Olist archive, verified nine raw CSVs and created lossless restricted views plus a byte-identical full copy. Added the view policy, preparation script, isolation probe, automated tests and stage review. Four foundation and five preparation tests passed. See [Stage 2 review](stage-2.md) for counts, evidence paths, methods and reproduction instructions.
 
 The first Kaggle API hostname returned 404; the publisher's Kaggle website endpoint succeeded. The Docker install request was declined. The runtime probe exited 2 before creating any worker. Remaining gate: complete the live isolation checks on an approved container engine and review the evidence before requesting Stage 3 approval. No experimental agents ran.
+
+## Stage 2 follow-up • 2 December 2026 • ready for review
+
+Installed signature-verified Docker Desktop with researcher approval. Nine foundation and preparation tests passed. The first live probe stopped on a network-interface enumeration assumption; corrected it using interface flags, routing and an outbound check. All four fresh workers then passed. Both execution records, reproduction command and image digest are linked in [the stage review](stage-2.md). Stage 3 remains gated on researcher approval.

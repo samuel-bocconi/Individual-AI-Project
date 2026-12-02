@@ -1,6 +1,6 @@
 # Stage 2 review • Olist data preparation
 
-**Status on 2 December 2026.** The original download, schema, data profile and role extracts are ready for inspection. Live worker isolation is outstanding. Stage 3 requires a successful isolation check and separate researcher approval.
+**Status on 2 December 2026.** The original download, schema, data profile and role extracts are ready for inspection. Live worker isolation passed for all four roles. Stage 3 awaits separate researcher approval.
 
 ## Source and reproducibility
 
@@ -49,7 +49,9 @@ The producer checked every non-header source row against every corresponding pro
 
 Four foundation and five preparation tests passed. The new tests cover multiline content, blank fields, leading zeroes and duplicate records, rejection of a changed projected value, rejection of a foreign file, detection of a changed raw CSV, and exclusion of review scores from the logistics and commercial fragments. The synthetic examples stayed in temporary test directories. Git's normal change list excluded the download, CSVs, extracts and results.
 
-The live check returned exit code 2 with “Docker CLI unavailable.” The Docker installation request was declined. No worker ran. Filesystem isolation between agents, read-only mounts, clean scratch space and blocked network access still require execution on an approved local Docker engine. The staging directories alone provide no process-level access control.
+Docker Desktop 4.101.0 and engine 29.10.1 ran the [isolation probe](../src/check_isolation.py) on this Mac. The [successful execution record](../results/development/prep-54f2314fb29c4b91876c7a193bbeffe7/isolation-3737c361421d4255b1c6781d6cad0248.jsonl) contains one zero-exit record per role. Customer and Logistics each read three allowed CSVs, Commercial five, and Full nine. Each worker matched its expected file list and headers, read a data row from each file, encountered a read-only mount on write, and had private writable scratch. The host archive, peer view paths, Git directory, preparation report and Docker socket were absent. Every worker ran as a non-root user, had only loopback enabled, had no external IPv4 or IPv6 route, and received a network-unreachable error on the outbound IPv4 check.
+
+The [first live attempt](../results/development/prep-54f2314fb29c4b91876c7a193bbeffe7/isolation-8bf72f71e49a4a7ca76203f3b336623c.jsonl) stopped at Customer because the probe counted every Linux network device as enabled. Docker's offline namespace also lists inactive tunnel devices. The revised probe reads actual interface flags and route tables and requires a specific network-unreachable response. Both attempts remain in the local archive.
 
 ## Manual review and repeat checks
 
@@ -66,6 +68,8 @@ Preparation publishes the views under a new preparation ID each time. The raw fo
 On an approved running Docker engine with the local project available to it, pull the Python test image once, then run the prepared isolation check. It resolves the local image to an immutable ID, runs a separate non-root, offline container per role and records actual outputs and the image ID in a new file beside profile.json. This engineering image exercises access boundaries. Analytics package selection and compatibility still need testing before Stage 3 analytical work.
 
 ```sh
-docker pull python:3.14-slim
-.venv/bin/python -B src/check_isolation.py prep-54f2314fb29c4b91876c7a193bbeffe7
+export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+export DOCKER_HOST="unix://$HOME/.docker/run/docker.sock"
+docker pull python@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+.venv/bin/python -B src/check_isolation.py prep-54f2314fb29c4b91876c7a193bbeffe7 --image python@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 ```
