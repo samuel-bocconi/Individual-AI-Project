@@ -1,0 +1,24 @@
+# Keep the layout, never the contents of the research archive.
+data/raw/**
+!data/raw/.gitkeep
+data/derived/**
+!data/derived/restricted/
+!data/derived/restricted/.gitkeep
+results/**
+!results/.gitkeep
+
+# Local credentials and common dataset download locations
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+olist*.csv
+product_category_name_translation.csv
+*.zip
+
+# Machine-specific files
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
