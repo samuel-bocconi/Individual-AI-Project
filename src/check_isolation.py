@@ -52,13 +52,14 @@ print(json.dumps({'readable':sorted(spec['headers']), 'nonroot':True, 'read_only
 """
 
 
-def worker_command(docker, image, view):
-    return [docker, "run", "--rm", "-i", "--network=none", "--read-only",
+def worker_command(docker, image, view, code=PROBE, name=None):
+    identity = ["--name", name] if name else []
+    return [docker, "run", *identity, "--rm", "-i", "--network=none", "--read-only",
             "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges",
             "--pids-limit=64", "--memory=512m", "--cpus=1",
             "--mount", f"type=bind,source={view},target=/data,readonly",
             "--tmpfs", "/work:rw,nosuid,nodev,size=32m,mode=1777", "--workdir=/work",
-            image, "python", "-IB", "-c", PROBE]
+            image, "python", "-IB", "-c", code]
 
 
 def main():

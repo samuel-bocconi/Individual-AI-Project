@@ -4,6 +4,8 @@ A university research project investigating how fragmented information, communic
 
 Start with [the research plan](plan.md), [the development log](docs/development-log.md) and [the approved architecture](docs/stage-0.md). Standing instructions for developers are in [AGENTS.md](AGENTS.md).
 
+The [Stage 3 review](docs/stage-3.md) documents the first local autonomous analyst, its verified results, failed attempts, and instructions to repeat the run.
+
 ## Repeat the foundation check
 
 From the repository folder on the researcher's Mac:

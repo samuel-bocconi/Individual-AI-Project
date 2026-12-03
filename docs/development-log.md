@@ -27,3 +27,9 @@ The first Kaggle API hostname returned 404; the publisher's Kaggle website endpo
 ## Stage 2 follow-up • 2 December 2026 • ready for review
 
 Installed signature-verified Docker Desktop with researcher approval. Nine foundation and preparation tests passed. The first live probe stopped on a network-interface enumeration assumption; corrected it using interface flags, routing and an outbound check. All four fresh workers then passed. Both execution records, reproduction command and image digest are linked in [the stage review](stage-2.md). Stage 3 remains gated on researcher approval.
+
+## Stage 3 • 3 December 2026 • ready for review
+
+Implemented the single Customer Analyst with local Qwen3 8B, structured actions, isolated Python, decisions, execution logs and source snapshots. Two earlier attempts exhausted their budgets. Updated the interface and preserved those attempts. The final development run produced a report in four calls. All three scripts replayed identically; independent counts matched the reported empty-field percentages and distinct order count. Fourteen tests passed and the analytics image passed all four isolation probes. See [Stage 3 review](stage-3.md) for the actual evidence, error register, operating limits and repeat instructions. Stage 4 awaits a separate plan review and approval.
+
+Stage 3 review follow-up: placed the professor’s analytical obligations directly in the shared analyst prompt, with actual call logging assigned to the controller. Added a pre-comparison prompt review and behavioural test policy to AGENTS.md. Verified the historical prompt against its sealed hash and linked it from the Stage 3 review. The revised prompt is a candidate for future validation; no Stage 4 work or new model run was performed.

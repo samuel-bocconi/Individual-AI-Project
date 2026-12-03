@@ -10,16 +10,11 @@ Require timestamped analyst decision entries with action, evidence, stated ratio
 
 Trace material claims to code and outputs. Independently verify against original data. Treat auditor findings and baseline claims as fallible. Label engineering, exploratory, pilot and final work separately. Never invent missing results. Keep model/data/tool limitations distinct from implementation mistakes. Record confirmed experimental analyst mistakes in mistakes.md. Record development bugs and fixes in docs/development-log.md.
 
-## Professor’s starter rules
+## Professor’s research rules
 
-- Never modify anything in data/raw/ .
-- After every filter, merge or drop, print the number of rows and the reason.
-- Every number in a write-up comes from a file in results/ ; name the script that made it.
-- Follow plan.md . Ask before changing anything in it, and list every analysis choice you make.
-- Fix random seeds, and log the prompt, output and model name of every model call.
-- No causal claims unless the design supports them. Say "I am not sure" when you are not.
+Maintain the analyst-facing instructions in prompts/analyst.md. The developer enforces read-only inputs and records prompts, visible outputs, model identity, execution events and evidence files in the controller. Obtain researcher approval for changes to plan.md.
 
-For analysis, print both the input and output row counts, including when they are equal. Record analytical choices in the timestamped decision log. Cite the run-relative results file and producing script for each numerical finding. The controller archives these files and supplies role-permitted references. If a method or model offers no seed control, record that limitation. Experimental agents can propose a plan change for researcher review; only the researcher can approve it.
+Before using a prompt for comparisons, review its full delivered context (shared instructions, role-visible information, tool schema, controller messages and turn budget). Propose a behavioural check on separate synthetic cases with known answers and on a case with insufficient evidence. Use fresh contexts, retain failed attempts and record prompt versions. Keep evaluation answers and Olist findings out of the prompt. Freeze the reviewed core prompt across all analyst roles including D and record any condition-specific additions.
 
 ## Role instructions and lessons from mistakes
 
