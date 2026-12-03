@@ -31,3 +31,5 @@ On another computer, use Python 3.14.6 to create the environment. The foundation
 | docs/ and mistakes.md | Stage handoffs, decisions and confirmed mistakes |
 
 Git ignores research data, run outputs and common credential files. This protects ordinary Git staging. Access controls for experimental workers and backups for the research archive belong to later stages.
+
+Review the [analyst repairs and fresh synthetic checks](docs/analyst-repair-review.md) before approving Stage 4. The current controller preserves evidence warnings for independent review.

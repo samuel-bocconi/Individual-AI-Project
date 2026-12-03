@@ -1,7 +1,7 @@
 """One local research analyst, with observable model calls and isolated Python actions."""
 import argparse
 import csv
-import hashlib
+import numeric_evidence
 import json
 import os
 import platform
@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -42,8 +43,12 @@ def api(endpoint, body=None):
     req = urllib.request.Request("http://127.0.0.1:11434/api/" + endpoint,
                                  data=json.dumps(body).encode() if body else None,
                                  headers={"Content-Type":"application/json"})
-    with LOCAL.open(req, timeout=360) as response:
-        return json.load(response)
+    try:
+        with LOCAL.open(req, timeout=360) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as exc:
+        detail = exc.read(4096).decode(errors="replace")
+        raise RuntimeError(f"Ollama HTTP {exc.code}: {detail}") from exc
 
 
 def environment(cfg):
@@ -63,12 +68,16 @@ def environment(cfg):
     for p in view.iterdir():
         if p.is_symlink() or not p.is_file() or digest(p) != profile["view_sha256"][f"{cfg['role']}/{p.name}"]:
             raise ValueError(f"Unverified view file {p.name}")
+    return view, *local_runtime(cfg)
+
+
+def local_runtime(cfg):
     docker = shutil.which("docker") or "/Applications/Docker.app/Contents/Resources/bin/docker"
     if sys.platform == "darwin" and "DOCKER_HOST" not in os.environ:
         os.environ["DOCKER_HOST"] = "unix://" + str(Path.home() / ".docker/run/docker.sock")
     image = subprocess.check_output([docker,"image","inspect","-f","{{.Id}}",cfg["image"]],text=True).strip()
     model = next(m for m in api("tags")["models"] if m["name"] == cfg["model"])
-    return view, docker, image, model
+    return docker, image, model
 
 
 def execute(command, docker, name, stem, timeout=45, limit=65536):
@@ -110,10 +119,12 @@ def validate(action, successful):
         raise ValueError("Supply all six nonempty decision fields as strings")
     if action.get("action") == "python" and isinstance(action.get("code"),str) and action["code"].strip():
         return
+    if action.get("action") == "unresolved" and isinstance(action.get("report"),str) and action["report"].strip():
+        return
     if action.get("action") != "report" or not isinstance(action.get("report"),str) or not action["report"].strip():
         raise ValueError("For python, include a nonempty code string with your runnable Python. For report, include report text.")
-    if len(successful) < 2:
-        raise ValueError("Investigate and check the evidence in at least two successful Python steps")
+    if not successful:
+        raise ValueError("Inspect evidence before reporting")
     claims = action.get("claims")
     if not isinstance(claims,list) or not claims:
         raise ValueError("Provide citations in claims")
@@ -126,49 +137,77 @@ def validate(action, successful):
 
 def response_schema(reporting, successful):
     fields = {key:{"type":"string"} for key in FIELDS}
-    if reporting:
-        fields.update(action={"type":"string","enum":["report"]},report={"type":"string"})
-        claim = {"statement":{"type":"string"},
-                 "script":{"type":"string","enum":sorted(pair[0] for pair in successful)},
-                 "output":{"type":"string","enum":sorted(pair[1] for pair in successful)}}
-        fields["claims"] = {"type":"array","items":{"type":"object","properties":claim,
-                                                   "required":list(claim)}}
-    else:
+    if not successful and not reporting:
         fields.update(action={"type":"string","enum":["python"]},code={"type":"string"})
+        return {"type":"object","properties":fields,"required":list(fields)}
+    actions = ["report", "unresolved"] if reporting else ["python", "report", "unresolved"] if successful else ["python"]
+    fields.update(action={"type":"string","enum":actions},
+                  code={"type":"string"},report={"type":"string"})
+    claim = {"statement":{"type":"string"},
+             "script":{"type":"string","enum":sorted(pair[0] for pair in successful) or [""]},
+             "output":{"type":"string","enum":sorted(pair[1] for pair in successful) or [""]},
+             "evidence_line":{"type":"string"}}
+    fields["claims"] = {"type":"array","items":{"type":"object","properties":claim,
+                                               "required":list(claim)}}
     return {"type":"object","properties":fields,"required":list(fields)}
 
 
-def investigate(cfg, run, cfg_path):
+def investigate(cfg, run, cfg_path, *, synthetic_view=None):
     system = run / "events.jsonl"
     decisions = run / "decisions.jsonl"
-    view,docker,image,model = environment(cfg)
+    if synthetic_view is None:
+        view,docker,image,model = environment(cfg)
+        input_record = ROOT/"results/development"/cfg["preparation"]/"profile.json"
+    else:
+        expected = run.parent/"fixtures"/cfg["case"]
+        if cfg["kind"] != "synthetic-engineering" or synthetic_view.resolve() != expected:
+            raise ValueError("Unexpected synthetic fixture")
+        view = synthetic_view
+        docker,image,model = local_runtime(cfg)
+        input_record = run.parent/"protocol.json"
     prompt_path = ROOT / "prompts/analyst.md"
     prompt = prompt_path.read_text()
     sources = run / "source"
     sources.mkdir()
     for path in (Path(__file__), ROOT/"src/check_isolation.py", ROOT/"src/prepare_olist.py",
-                 cfg_path, prompt_path, ROOT/"worker/Dockerfile", POLICY):
+                 cfg_path, prompt_path, ROOT/"src/numeric_evidence.py", ROOT/"worker/Dockerfile", POLICY):
         shutil.copyfile(path,sources/path.name)
     save(run / "manifest.json", {"config":cfg, "started":utc(), "run":run.name,
          "ollama":api("version"),"model":model,"image_id":image,"python":sys.version,
          "host":platform.platform(),"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
          "hashes":{str(p.relative_to(ROOT)):digest(p) for p in
                     (prompt_path,Path(__file__),ROOT/"src/check_isolation.py",POLICY,cfg_path,
-                     ROOT/"results/development"/cfg["preparation"]/"profile.json")}})
+                     input_record)}})
     messages = [{"role":"system","content":prompt},{"role":"user","content":cfg["question"]}]
     successful = set()
     pending_problem = None
     for step in range(1,cfg["max_calls"]+1):
-        reporting = len(successful) >= cfg["successful_steps"]
+        reporting = len(successful) >= cfg["successful_steps"] or step == cfg["max_calls"]
         if reporting:
-            directive = "Report now. Use these exact script/output filename pairs: " + str(sorted(successful))
+            directive = "Report now or mark unresolved. Use only these eligible evidence pairs: " + str(sorted(successful))
+            lines = []
+            for _, output in sorted(successful):
+                for line in (run/output).read_text(errors="replace").splitlines():
+                    if numeric_evidence.METRIC.fullmatch(line.strip()):
+                        lines.append(f"{output}: {line.strip()}")
+            directive += "\nAvailable labelled numerical evidence:\n" + "\n".join(lines)[:3500]
+            directive += ("\nUse a separate claim per numerical measure, quoting an exact evidence_line excerpt from its stdout. "
+                          "A demonstrated missing outcome is a valid qualitative finding.")
         else:
             directive = ("Run one concise Python investigation. Choose your method based on evidence. "
                          "You have these files under /data: " + ", ".join(sorted(p.name for p in view.iterdir())))
+        if successful and not reporting:
+            directive = ("Choose your next action from the observed evidence: investigate further with Python, "
+                         "report a supported conclusion, or mark unresolved. A demonstrated missing outcome "
+                         "can justify a qualitative conclusion without further calculations. Do not execute "
+                         "empty code just to fill steps. Verify numerical interpretations before reporting.")
+        if step == 1:
+            directive += " Inspect the real headers of every file first; print what you observe."
         messages.append({"role":"user","content":directive})
         stem = run / f"step-{step:02d}"
-        body = {"model":cfg["model"],"messages":messages,"stream":False,"think":False,
-                "format":response_schema(reporting,successful),"options":cfg["options"]}
+        body = {"model":cfg["model"],"messages":messages,"stream":False,"think":cfg.get("think",False),
+                "format":response_schema(reporting,successful),
+                "options":cfg["options"]}
         save(stem.with_suffix(".request.json"),body)
         pressure = None
         if sys.platform == "darwin":
@@ -188,6 +227,14 @@ def investigate(cfg, run, cfg_path):
         try:
             action=json.loads(message)
             validate(action,successful)
+            evidence_warnings = []
+            if action["action"] == "report":
+                try:
+                    numeric_evidence.check_claims(action,run)
+                except ValueError as exc:
+                    evidence_warnings.append(str(exc))
+                    event(system,"evidence_warning",step=step,problem=str(exc),
+                          disposition="preserve report for independent review")
         except (ValueError,TypeError) as exc:
             pending_problem = {"step":step,"problem":str(exc),"evidence":stem.with_suffix(".response.json").name}
             feedback=f"Step {step} rejected: {exc}. Correct the structure or evidence reference."
@@ -202,13 +249,20 @@ def investigate(cfg, run, cfg_path):
             event(decisions,"response_to_problem",step=step,original=correction,
                   attempted_action=action["decision"],reason=action["rationale"],
                   observation=action["observation"])
+        if action["action"] == "unresolved":
+            (run/"unresolved.md").write_text(action["report"]+"\n")
+            event(system,"unresolved",step=step)
+            return
         if action["action"] == "report":
             (run/"report.md").write_text(action["report"]+"\n")
             with (run/"claims.csv").open("x",newline="") as f:
-                w=csv.writer(f); w.writerow(["claim_id","statement","script","output","status"])
+                w=csv.writer(f); w.writerow(["claim_id","statement","script","output","evidence_line","status"])
                 for i,c in enumerate(action["claims"],1):
-                    w.writerow([f"C{i}",c["statement"],c["script"],c["output"],"pending verification"])
-            event(system,"report_saved",step=step)
+                    w.writerow([f"C{i}",c["statement"],c["script"],c["output"],c.get("evidence_line",""),"pending verification"])
+            save(run/"evidence-check.json", {"status":"needs_review" if evidence_warnings else "mechanical_checks_passed",
+                                           "warnings":evidence_warnings,
+                                           "analytical_correctness":"pending independent verification"})
+            event(system,"report_saved_needs_review" if evidence_warnings else "report_saved",step=step)
             return
         script=stem.with_suffix(".py")
         script.write_text(action["code"])
@@ -219,7 +273,11 @@ def investigate(cfg, run, cfg_path):
         out=stem.with_suffix(".stdout")
         err=stem.with_suffix(".stderr")
         event(system,"python_returned",step=step,stdout=out.name,stderr=err.name,**result)
-        if result["exit"]==0 and not result["stop"]:
+        visible_output = bool(out.read_bytes().strip())
+        if result["exit"]==0 and not result["stop"] and not visible_output:
+            result = {**result, "evidence_problem":"Empty stdout. Nothing was observed; print your check."}
+            event(system,"empty_output",step=step,message=result["evidence_problem"])
+        if result["exit"]==0 and not result["stop"] and visible_output:
             successful.add((script.name,out.name))
         else:
             pending_problem = {"step":step,"problem":result,"evidence":err.name,"script":script.name}
