@@ -24,3 +24,7 @@ The primary outcome proposed for each completed report is the fraction of distin
 The unit of replication is one fresh run. Randomise the condition order within balanced blocks. Set replication count, thresholds, operational definitions, tolerances and evaluation rubric before final execution. Use independent calculations on the originals, and blind qualitative review where practical. Differences in team size, total resources and revision opportunities limit causal attribution. Stage 0 specifies the proposed data allocation, controlled computations, evidence records and approval gates. [Detailed protocol](docs/stage-0.md)
 
 After the primary investigation and its verification, test reuse with an approved second Olist question. No secondary investigation is part of the current stage.
+
+## Deadline submission scope • 3 December 2026
+
+The researcher requested completion before Sunday 6 December within the remaining development allowance. Use the compressed scope in docs/completion-scope.md: one exploratory run of each condition, bounded communications and one audit/correction pass. Preserve the full evidence and verify final management priorities. Defer repetitions and secondary questions. Conclusions about condition differences are descriptive. This supersedes the earlier replication target for this submission.

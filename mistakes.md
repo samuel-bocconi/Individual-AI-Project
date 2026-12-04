@@ -28,3 +28,49 @@ During the same run the model supplied script contents or printed values where t
 ## M003 • Customer Analyst • development • numerical claim missing from register
 
 The report saved at 2026-12-03 10:22:25 UTC included a distinct-order count absent from the model's three-row register. Comparing report.md to claims.csv exposed the omission. The independent ZIP calculation confirmed the number, and the researcher-side register added R1 with script and output references. The original register is preserved. Completeness of future registers still requires review. [Original run](results/development/analyst-6b30d24c85834024b19c68cc8910ed80) and [reviewed register](results/development/stage3-check-kjJVvd/reviewed-claims.csv).
+
+## Measured exploratory submission • 4 December 2026
+
+These are actual agent errors and corrections from the measured study, separate from synthetic engineering tests. The source claim register includes parent links and independent verification references.
+
+### M004 • Wrong denominator and negative-review rate
+
+Original report timestamp 2026-12-03T18:26:55.509125+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/C/customer.independent.
+
+The report counted 14,575 negatives correctly but used 145,750 total reviews and 10%. Independent CSV counting gives 99,224 and 14.68899%. Later peer and post-audit reports retained the error. The researcher-side report and claim register supply the correction; the agent's historical reports remain intact.
+
+### M005 • Unsupported keyword counts and nonexistent identifiers
+
+Original report timestamp 2026-12-03T18:26:55.509125+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/C/customer.independent.
+
+Feature engineering printed an unhashable-list error. The report nevertheless supplied keyword counts and CU/OR identifiers. Exact membership checks against the originals found the claimed identifiers absent. The final Customer revision retained them, so no successful agent correction is recorded.
+
+### M006 • Command exit status interpreted as record count
+
+Original report timestamp 2026-12-03T19:28:08.215377+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/C/auditor.audit.
+
+Customer position code printed os.system's successful status 0 as a number of rows. The Auditor replayed the code and endorsed an empty review table. Independent CSV parsing gives 99,224 records and physical line counting gives 104,720. The post-audit Customer read confirmed 99,224 but did not resolve all final claims. The independent exit-status-check.json records the actual verified semantics.
+
+### M007 • Local access limitation generalised to missing source data
+
+Original report timestamp 2026-12-03T19:36:22.884542+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/C/logistics.revision.
+
+Logistics and Commercial lack reviews by design. Final claims treated that local absence as a global source-data fault. Original files, hashes and Customer outputs contradict global absence. Local permission limitations remain real; the researcher-side adjudication separates them.
+
+### M008 • Full-information file-discovery failure
+
+Original report timestamp 2026-12-04T00:07:02.860271+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/D/full.independent.
+
+The baseline searched only directories below /data and ignored flat CSV files. Its own output was empty, then it tried an invented filename. The launcher isolation probe read all nine actual files. No substantive baseline correction occurred in this run; the code and failure remain available.
+
+### M009 • Failed direct merge treated as unresolvable customer linkage
+
+Original report timestamp 2026-12-03T23:55:30.874725+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/B/customer.position.
+
+The generated direct merge failed on customer_id in reviews. The correct path is reviews -> orders on order_id -> customers on customer_id. Independent dictionary lookups match every one of the 99,224 review records with zero unmatched records. The false linkage concern remained after communication.
+
+### M010 • One-star percentage corrected during exchange
+
+Original report timestamp 2026-12-03T23:55:30.874725+00:00. Source phase results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/B/customer.position.
+
+The initial report stated 15.8% despite stdout showing 0.115133. The exchange and final position reported 11.5%. Independent counting gives 11,424/99,224 = 11.5133%. This is a verified numerical correction. One run cannot attribute the correction solely to peer interaction.

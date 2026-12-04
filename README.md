@@ -33,3 +33,11 @@ On another computer, use Python 3.14.6 to create the environment. The foundation
 Git ignores research data, run outputs and common credential files. This protects ordinary Git staging. Access controls for experimental workers and backups for the research archive belong to later stages.
 
 Review the [analyst repairs and fresh synthetic checks](docs/analyst-repair-review.md) before approving Stage 4. The current controller preserves evidence warnings for independent review.
+
+## Completed submission package
+
+See [the completion review](docs/completion-review.md) and [the final report](submission/study-ce437b3a344140d4b98cd46589d38702/report.md). The same folder contains report.pdf, claim-register.csv, resource-usage.json and the evidence/source ZIP. Read [local reproduction instructions](docs/run-locally.md) to create another run without a development chat. The measured study is exploratory with one run per condition; it includes real analytical failures and independent verification.
+
+## Course-facing first-person reports
+
+The latest course format is [the analysis](submission/course-submission/analysis.md) and [the verification/reflection record](submission/course-submission/verification-and-reflection.md). PDF versions are in the same folder. Original experimental outputs and the technical report are preserved.

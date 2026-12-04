@@ -1,0 +1,13 @@
+{
+  "kind": "exploratory-submission",
+  "question": "What factors are associated with negative customer reviews, and what should Olist management prioritise investigating or improving?",
+  "preparation": "prep-54f2314fb29c4b91876c7a193bbeffe7",
+  "model": "qwen3:8b",
+  "image": "olist-analyst:stage3",
+  "seed": 42,
+  "think": true,
+  "options": {"seed":42,"temperature":0.2,"num_ctx":12288,"num_predict":4096},
+  "initial_calls": 6,
+  "reply_calls": 2,
+  "packet_characters": 14000
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-04T01:00:44.797652+00:00",
+  "study": "study-ce437b3a344140d4b98cd46589d38702",
+  "report_pages": 8,
+  "claim_rows": 51,
+  "tests_passed": 25,
+  "model_calls": 83,
+  "python_calls": 56,
+  "scope": "One exploratory run per condition; no claim of general architectural superiority.",
+  "artifacts": {
+    "report.md": "ac754edbcbef9388c3b3230fc2137291bb99c204e7a7bfa111e95df94d17251b",
+    "resource-usage.json": "060fe2de15a18a7ce9a9dfc790d57657daf2dd3414eaef775849f8f719c8dcf4",
+    "claim-register.csv": "490b5f30e0ef782ee2bc26833a46990e78711f24e52f3607c3c2102e457c24dd",
+    "report.pdf": "2f023760d0df8ea8070248ad5616f1d3df6e51185133ba5ede7efb765b407f2d"
+  },
+  "review_seal": "2061d078b7d57ba71f1ff2a71820cd45f015f8e0e5e603e01f6c804b6c151e68"
+}

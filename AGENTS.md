@@ -21,3 +21,15 @@ Before using a prompt for comparisons, review its full delivered context (shared
 The root AGENTS.md guides development. When building the experimental runtime, supply the relevant shared evidence rules explicitly. All analysts, including D, receive the same core prompt. Give the Supervisor a separate synthesis prompt for Condition A and the Auditor a separate verification prompt for Condition C. Their permissions and message routes come from the controller. Give experimental roles only the approved task and protocol excerpts appropriate to their condition. Keep the cross-run mistake register, evaluation notes and development history outside their contexts.
 
 For each confirmed mistake the researcher wants to prevent, append a general prevention rule here and reference its mistake ID. Keep the original incident and subsequent correction records intact. Version each approved change to experimental instructions and record when it takes effect. Freeze the shared rules throughout a final comparison block. A change that affects comparability starts a separately identified block.
+
+## Deadline completion task
+
+The researcher authorised completing the compressed exploratory experiment and submission report in one task on 3 December 2026. Follow docs/completion-scope.md for this task. Preserve all prior runs and report unsupported claims and failures honestly. Publishing remains separately authorised.
+
+## Lessons for future versions after the frozen study
+
+M004–M010 document measured errors. Future work should expose a dependable file index equally across roles, distinguish source-data absence from role permissions, verify tool-return semantics independently, and resolve relational key paths before declaring data unlinkable. Preserve the measured prompt and logs. New prompt changes require new versioned runs.
+
+## Course brief interpretation
+
+On 4 December the researcher clarified that the professor's brief provides direction and creative alternatives are encouraged. Retain the actual Qwen/custom-harness disclosure. Do not treat the suggested OpenCode/GPT-OSS setup as a new mandatory migration or request the same approval again. Use the analysis and verification/reflection structure for the course-facing reports.
