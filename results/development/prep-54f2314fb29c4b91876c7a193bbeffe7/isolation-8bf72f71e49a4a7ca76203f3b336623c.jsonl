@@ -1,0 +1,1 @@
+{"role": "customer", "image": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604", "exit": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n    assert set(os.listdir('/sys/class/net')) == {'lo'}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"}

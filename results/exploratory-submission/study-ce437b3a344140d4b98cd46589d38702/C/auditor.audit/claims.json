@@ -1,0 +1,14 @@
+[
+  {
+    "statement": "Review data integrity issue",
+    "script": "customer.position--step-01.py",
+    "output": "customer.position--step-01.stdout",
+    "evidence_line": "File /data/olist_order_reviews_dataset.csv exists\nNumber of rows (if exists): 0"
+  },
+  {
+    "statement": "Prior analyses invalidated by missing review data",
+    "script": "customer.independent--step-04.py",
+    "output": "customer.independent--step-04.stdout",
+    "evidence_line": "Review score distribution:\nreview_score\n5    57328\n4    19142\n1    11424\n3     8179\n2     3151\nName: count, dtype: int64"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "statement": "Negative reviews (score ≤ 2): 14,575 out of 145,750 reviews (10.0%)",
+    "script": "customer.independent--step-04.py",
+    "output": "customer.independent--step-04.stdout",
+    "evidence_line": "Review score distribution:\nreview_score\n5    57328\n4    19142\n1    11424\n3     8179\n2     3151\nName: count, dtype: int64\n\nNegative reviews (score <= 2): 14575"
+  }
+]

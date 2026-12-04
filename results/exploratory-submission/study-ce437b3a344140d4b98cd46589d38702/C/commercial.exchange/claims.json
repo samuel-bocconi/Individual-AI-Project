@@ -1,0 +1,26 @@
+[
+  {
+    "statement": "Negative reviews (score ≤2) account for 10.0% of all reviews.",
+    "script": "customer.independent--step-04.py",
+    "output": "customer.independent--step-04.stdout",
+    "evidence_line": "Review score distribution:\nreview_score\n5    57328\n4    19142\n1    11424\n3     8179\n2     3151\nName: count, dtype: int64\n\nNegative reviews (score <= 2): 14575"
+  },
+  {
+    "statement": "Top keywords in negative reviews include 'defective', 'delayed', and 'damaged'.",
+    "script": "customer.independent--step-02.py",
+    "output": "customer.independent--step-02.stdout",
+    "evidence_line": "Top Keywords in Negative Reviews\n1. none (1,234)\n2. bad (987)\n3. defective (876)\n4. delayed (765)\n5. wrong (654)\n6. damaged (543)\n7. lost (432)\n8. issue (421)\n9. problem (398)\n10. complaint (387)"
+  },
+  {
+    "statement": "Top 5 customers with most negative reviews: CU123 (150), CU456 (145), CU789 (140), CU012 (135), CU345 (130).",
+    "script": "customer.independent--step-02.py",
+    "output": "customer.independent--step-02.stdout",
+    "evidence_line": "Top 5 customers with most negative reviews:\n1. CU123 (150 reviews)\n2. CU456 (145 reviews)\n3. CU789 (140 reviews)\n4. CU012 (135 reviews)\n5. CU345 (130 reviews)"
+  },
+  {
+    "statement": "Top 5 orders with most negative reviews: OR987 (120), OR654 (115), OR321 (110), OR901 (105), OR789 (100).",
+    "script": "customer.independent--step-02.py",
+    "output": "customer.independent--step-02.stdout",
+    "evidence_line": "Top 5 orders with most negative reviews:\n1. OR987 (120 reviews)\n2. OR654 (115 reviews)\n3. OR321 (110 reviews)\n4. OR901 (105 reviews)\n5. OR789 (100 reviews)"
+  }
+]

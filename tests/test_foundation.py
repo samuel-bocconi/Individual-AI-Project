@@ -39,13 +39,18 @@ class FoundationTests(unittest.TestCase):
     def test_sensitive_paths_ignored(self):
         for name in ("data/raw/example.csv", "data/derived/restricted/a/reviews.csv",
                      "results/final/example/events.jsonl", ".env", ".env.local",
-                     "private.key", "kaggle.json", ".venv/bin/python", "archive.zip"):
+                     "private.key", "kaggle.json", ".venv/bin/python", "archive.zip",
+                     "results/exploratory-submission/study-future/events.jsonl",
+                     "results/development/future-trial/events.jsonl"):
             with self.subTest(name=name):
                 self.check_git_policy(name, ignored=True)
 
     def test_research_code_and_layout_trackable(self):
         for name in ("data/raw/.gitkeep", "data/derived/restricted/.gitkeep",
                      "results/.gitkeep", "src/example.py", "config/example.toml",
-                     "verification/example.py", "tests/test_foundation.py"):
+                     "verification/example.py", "tests/test_foundation.py",
+                     "results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/protocol.json",
+                     "results/development/prep-54f2314fb29c4b91876c7a193bbeffe7/profile.json",
+                     "results/report-formatting/study-ce437b3a344140d4b98cd46589d38702/course-report-facts.json"):
             with self.subTest(name=name):
                 self.check_git_policy(name, ignored=False)

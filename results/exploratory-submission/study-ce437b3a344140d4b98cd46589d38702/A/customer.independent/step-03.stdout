@@ -1,0 +1,12 @@
+
+orders:
+Headers: ['order_id', 'customer_id']
+Rows: 99441
+
+customers:
+Headers: ['customer_id', 'customer_unique_id', 'customer_zip_code_prefix', 'customer_city', 'customer_state']
+Rows: 99441
+
+reviews:
+Headers: ['review_id', 'order_id', 'review_score', 'review_comment_title', 'review_comment_message', 'review_creation_date', 'review_answer_timestamp']
+Rows: 99224

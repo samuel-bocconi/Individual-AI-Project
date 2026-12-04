@@ -1,0 +1,3 @@
+Missing tables: ['customer_reviews', 'products', 'orders', 'customers']
+
+Valid tables:

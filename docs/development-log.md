@@ -30,3 +30,7 @@ This concise record retains engineering decisions and failures relevant to asses
 ## Outstanding limitations and next work
 
 One run per condition, different agent-selected outcome definitions, unequal total resources, restricted exchange, a failed full-information discovery step and fallible unblinded semantic review limit interpretation. Citation/file existence checks did not establish semantic support; caught exceptions could appear as successful output. See the reflection for proposed improvements. The frozen study is unchanged. The researcher will discuss the project in office hours before choosing further experiments, a visual interface or no additional development. No such work is currently authorised. Publishing and commits remain the researcher's decision.
+
+## Repository introduction and evidence visibility • 4 December 2026
+
+Rewrote README.md as a public reader's introduction: concept, conditions, scope, evidence navigation, repository map, reproduction and dataset attribution. Replaced blanket results exclusion with narrow exceptions for the frozen completed study, its preparation and report facts. Other generated runs remain ignored; full development evidence remains in the ZIP. No run, data or report content changed. Git staging, committing and publishing were not performed.

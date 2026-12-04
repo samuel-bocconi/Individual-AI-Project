@@ -1,0 +1,13 @@
+
+Review score distribution:
+review_score
+1    0.115133
+2    0.031756
+3    0.082430
+4    0.192917
+5    0.577763
+Name: proportion, dtype: float64
+
+Order ID linkage check:
+order_id exists in reviews dataset: True
+order_id exists in orders dataset: True

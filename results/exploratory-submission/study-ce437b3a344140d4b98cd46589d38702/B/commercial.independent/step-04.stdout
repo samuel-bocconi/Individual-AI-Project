@@ -1,0 +1,3 @@
+/data directory exists: ['olist_sellers_dataset.csv', 'product_category_name_translation.csv', 'olist_order_items_dataset.csv', 'olist_order_payments_dataset.csv', 'olist_products_dataset.csv']
+
+Error reading sample file: name 'pd' is not defined

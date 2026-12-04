@@ -1,0 +1,2 @@
+{"action": "lookup reviews to unique orders", "before": 99224, "after": 99224, "reason": "Preserve review-record population while adding delivery attributes."}
+{"action": "lookup items to unique products", "before": 112650, "after": 112650, "reason": "Retain every item; preserve missing category as an explicit group."}

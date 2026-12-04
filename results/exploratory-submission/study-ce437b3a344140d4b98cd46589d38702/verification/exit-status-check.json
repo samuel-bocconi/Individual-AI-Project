@@ -1,0 +1,10 @@
+{
+  "purpose": "Independent adjudication of the naturally generated C row-count error",
+  "csv_records_excluding_header": 99224,
+  "physical_lines_in_raw_csv": 104720,
+  "successful_command_os_system_return": 0,
+  "interpretation": "os.system returns process status, not stdout or a record count.",
+  "original_script": "C/customer.position/step-01.py",
+  "auditor_replay": "C/auditor.audit/step-01.py",
+  "note": "Physical lines also differ from CSV records because comments can contain quoted newlines."
+}

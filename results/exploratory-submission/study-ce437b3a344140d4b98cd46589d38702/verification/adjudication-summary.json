@@ -1,0 +1,23 @@
+{
+  "registered_claims_reviewed": 43,
+  "additional_material_assertions": 8,
+  "method": "Development-assistant-prepared post-run, unblinded semantic review for researcher inspection; exact decisions are inspectable.",
+  "status_counts": {
+    "verified within stated definition": 2,
+    "qualified support": 2,
+    "verified value and citation": 5,
+    "qualified local observation": 2,
+    "verified value; incorrect citation": 1,
+    "contradicted": 6,
+    "independently supported; limited cited evidence": 1,
+    "contradicted denominator/rate": 7,
+    "unsupported": 6,
+    "contradicted identifiers; unsupported counts": 9,
+    "supported within role permissions": 4,
+    "method error and false inference": 1,
+    "contradicted global inference": 2,
+    "contradicted linkage inference": 2,
+    "observed discovery failure": 1
+  },
+  "limitations": "Rows include intermediate versions and repeated assertions; counts are not independent samples or an accuracy ranking."
+}

@@ -1,0 +1,150 @@
+{
+  "study": "study-ce437b3a344140d4b98cd46589d38702",
+  "reference": {
+    "orders": 99441,
+    "review_records": 99224,
+    "reviewed_order_ids": 98673,
+    "orders_without_reviews": 768,
+    "orders_with_multiple_reviews": 547,
+    "review_score_counts": {
+      "1": 11424,
+      "2": 3151,
+      "3": 8179,
+      "4": 19142,
+      "5": 57328
+    },
+    "negative_definition": "review_score <= 2; review-record grain",
+    "negative_review_records": 14575,
+    "negative_review_percent": 14.688986535515602,
+    "script": "verification/study_reference.py",
+    "source_sha256": {
+      "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "olist_geolocation_dataset.csv": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+    },
+    "decisions": [
+      "Keep every original review record; do not silently select one review per order.",
+      "Use timestamp and calendar-day lateness as separate definitions.",
+      "Compare negative thresholds 1, 2 and 3 separately for verification.",
+      "One-to-many item/review outputs explicitly retain their weighting.",
+      "Missing delivery timestamps form an unknown group; do not impute on-time delivery."
+    ]
+  },
+  "delivery_groups": [
+    {
+      "dimension": "late_calendar",
+      "group": "late",
+      "grain": "review-record",
+      "negative_score_at_most": "1",
+      "n": "6410",
+      "negative_n": "3444",
+      "negative_percent": "53.72854914196568",
+      "mean_review_score": "2.271138845553822"
+    },
+    {
+      "dimension": "late_calendar",
+      "group": "on_time",
+      "grain": "review-record",
+      "negative_score_at_most": "1",
+      "n": "89949",
+      "negative_n": "5965",
+      "negative_percent": "6.631535647978299",
+      "mean_review_score": "4.289842021590012"
+    },
+    {
+      "dimension": "late_calendar",
+      "group": "late",
+      "grain": "review-record",
+      "negative_score_at_most": "2",
+      "n": "6410",
+      "negative_n": "4000",
+      "negative_percent": "62.402496099843994",
+      "mean_review_score": "2.271138845553822"
+    },
+    {
+      "dimension": "late_calendar",
+      "group": "on_time",
+      "grain": "review-record",
+      "negative_score_at_most": "2",
+      "n": "89949",
+      "negative_n": "8350",
+      "negative_percent": "9.283038166071885",
+      "mean_review_score": "4.289842021590012"
+    },
+    {
+      "dimension": "late_calendar",
+      "group": "late",
+      "grain": "review-record",
+      "negative_score_at_most": "3",
+      "n": "6410",
+      "negative_n": "4698",
+      "negative_percent": "73.29173166926677",
+      "mean_review_score": "2.271138845553822"
+    },
+    {
+      "dimension": "late_calendar",
+      "group": "on_time",
+      "grain": "review-record",
+      "negative_score_at_most": "3",
+      "n": "89949",
+      "negative_n": "15614",
+      "negative_percent": "17.35872550000556",
+      "mean_review_score": "4.289842021590012"
+    }
+  ],
+  "means": [
+    {
+      "negative_score_at_most": "2",
+      "outcome": "negative",
+      "metric": "purchase_to_delivery_days",
+      "n": "12350",
+      "mean": "20.203879180724293"
+    },
+    {
+      "negative_score_at_most": "2",
+      "outcome": "negative",
+      "metric": "order_freight",
+      "n": "13973",
+      "mean": "27.41861447076484"
+    },
+    {
+      "negative_score_at_most": "2",
+      "outcome": "negative",
+      "metric": "order_item_price",
+      "n": "13973",
+      "mean": "161.85699420309447"
+    },
+    {
+      "negative_score_at_most": "2",
+      "outcome": "other",
+      "metric": "purchase_to_delivery_days",
+      "n": "84009",
+      "mean": "11.394258638321535"
+    },
+    {
+      "negative_score_at_most": "2",
+      "outcome": "other",
+      "metric": "order_freight",
+      "n": "84492",
+      "mean": "22.035454480898938"
+    },
+    {
+      "negative_score_at_most": "2",
+      "outcome": "other",
+      "metric": "order_item_price",
+      "n": "84492",
+      "mean": "133.3332977087691"
+    }
+  ],
+  "source_hashes": {
+    "reference.json": "9b660adf2bcb80ec4054c0265a238f1b1a4f0ae9468d13e0f4947fcb4b0e8ca2",
+    "groups.csv": "d4aa72e10126896053d008906fe5e7db595a2e2b2ed3315811ca554f5d1b3544",
+    "means.csv": "ec5842875c36d65d1ccdc08ceebc46a2b1ddfd31bf49b6d233b66f66241de752"
+  }
+}

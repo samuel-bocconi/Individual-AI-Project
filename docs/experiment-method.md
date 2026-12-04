@@ -47,3 +47,5 @@ Checks use original CSVs, separately implemented calculations and exact executed
 The verified business comparisons use review-record weighting, item totals aggregated within order, visible usable denominators, alternative review thresholds and separate calendar/timestamp delivery definitions. They are descriptive and observational. Verified researcher-side findings are distinguished from agent discoveries.
 
 Development and synthetic runs remain in results/development/; an earlier incomplete study attempt is also retained under results/exploratory-submission/. They are excluded from research comparisons. The concise development log identifies the principal checks and fixes. Reports describe failures honestly, including D's discovery failure and the Auditor's incorrect interpretation. Future changes require fresh versioned runs before any improvement claim.
+
+The frozen completed study and supporting preparation/report facts are eligible for Git tracking. Most development runs remain local and are included in the evidence ZIP; see README.md for the distinction.

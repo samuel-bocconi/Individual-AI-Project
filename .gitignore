@@ -1,11 +1,21 @@
-# Keep the layout, never the contents of the research archive.
+# Exclude original/derived datasets; retain empty layout markers.
 data/raw/**
 !data/raw/.gitkeep
 data/derived/**
 !data/derived/restricted/
 !data/derived/restricted/.gitkeep
-results/**
+# Ignore generated runs by default; include the frozen submission evidence.
+results/*
 !results/.gitkeep
+!results/exploratory-submission/
+results/exploratory-submission/*
+!results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/
+!results/development/
+results/development/*
+!results/development/prep-54f2314fb29c4b91876c7a193bbeffe7/
+!results/report-formatting/
+results/report-formatting/*
+!results/report-formatting/study-ce437b3a344140d4b98cd46589d38702/
 
 # Local credentials and common dataset download locations
 .env

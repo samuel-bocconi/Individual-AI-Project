@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Study artifacts match the original closing seal",
+    "Ten fresh independent contexts share one exact core prompt, model digest and worker image",
+    "Observed messages stay within their condition; A has no direct analyst route",
+    "Auditor requested 1 actual origin-scoped script replay(s)",
+    "Raw CSV fingerprints still match the preparation originals"
+  ],
+  "initial_contexts": 10,
+  "original_seal_files": 1527
+}

@@ -1,0 +1,8 @@
+/var/folders/0c/_d6bm925425_8b3gtfv6j2600000gn/T/tmpf9ppeu0p/results/development/analyst-aa58411213ee4901b3585b563b4949d4
+----------------------------------------------------------------------
+Ran 25 tests in 0.481s
+
+OK
+items: 3 input -> 3 per projection; role column selection only
+items: 3 input -> 3 per projection; role column selection only
+items: 3 input -> 3 per projection; role column selection only

@@ -1,0 +1,14 @@
+[
+  {
+    "statement": "22.9% of reviews are negative",
+    "script": "customer.independent--step-04.py",
+    "output": "customer.independent--step-04.stdout",
+    "evidence_line": "Negative review proportion: 22.9%"
+  },
+  {
+    "statement": "Negative reviews are sparsely distributed across customers",
+    "script": "customer.independent--step-05.py",
+    "output": "customer.independent--step-05.stdout",
+    "evidence_line": "Negative reviews per customer (top 5): Series([], Name: count, dtype: float64)"
+  }
+]

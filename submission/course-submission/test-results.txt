@@ -1,10 +1,10 @@
-Offline project checks after submission cleanup, 4 December 2026
+Offline project checks after README and Git evidence-policy update, 4 December 2026
 Command: .venv/bin/python -B -m unittest discover -s tests -v
 No model calls or live analytical runs.
 
 test_bad_evidence_reference_rejected (test_analyst.AnalystTests.test_bad_evidence_reference_rejected) ... ok
 test_incomplete_decision_rejected (test_analyst.AnalystTests.test_incomplete_decision_rejected) ... ok
-test_incomplete_run_sealed (test_analyst.AnalystTests.test_incomplete_run_sealed) ... /var/folders/0c/_d6bm925425_8b3gtfv6j2600000gn/T/tmp4a85t2ag/results/development/analyst-209502e57e9e4d918f0e33f9add9f0f1
+test_incomplete_run_sealed (test_analyst.AnalystTests.test_incomplete_run_sealed) ... /var/folders/0c/_d6bm925425_8b3gtfv6j2600000gn/T/tmpmny10she/results/development/analyst-9c983fa898f04f68ad336df1168a71fb
 ok
 test_timeout_and_output_limit (test_analyst.AnalystTests.test_timeout_and_output_limit) ... ok
 test_worker_stderr_and_exit_preserved (test_analyst.AnalystTests.test_worker_stderr_and_exit_preserved) ... ok
@@ -30,7 +30,7 @@ test_central_routes_and_clarification (test_study.StudyTests.test_central_routes
 test_peer_condition_has_no_supervisor_or_auditor (test_study.StudyTests.test_peer_condition_has_no_supervisor_or_auditor) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.482s
+Ran 25 tests in 0.524s
 
 OK
 items: 3 input -> 3 per projection; role column selection only

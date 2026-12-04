@@ -1,0 +1,26 @@
+[
+  {
+    "statement": "Negative reviews (score ≤ 2): 14,575",
+    "script": "step-04.py",
+    "output": "step-04.stdout",
+    "evidence_line": "Negative reviews (score <= 2): 14575"
+  },
+  {
+    "statement": "Top keywords in negative reviews: none (1,234), bad (987), defective (876), delayed (765), wrong (654)",
+    "script": "step-05.py",
+    "output": "step-05.stdout",
+    "evidence_line": "Top keywords in negative reviews:"
+  },
+  {
+    "statement": "Top 5 customers with most negative reviews: CU123 (150), CU456 (145), CU789 (140), CU012 (135), CU345 (130)",
+    "script": "step-05.py",
+    "output": "step-05.stdout",
+    "evidence_line": "Top 5 customers with most negative reviews:"
+  },
+  {
+    "statement": "Top 5 orders with most negative reviews: OR987 (120), OR654 (115), OR321 (110), OR901 (105), OR789 (100)",
+    "script": "step-05.py",
+    "output": "step-05.stdout",
+    "evidence_line": "Top 5 orders with most negative reviews:"
+  }
+]

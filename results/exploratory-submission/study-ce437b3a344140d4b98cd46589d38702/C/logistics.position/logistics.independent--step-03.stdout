@@ -1,0 +1,6 @@
+Error loading customer_reviews: [Errno 2] No such file or directory: '/data/customer_reviews.csv'
+
+Error loading products: [Errno 2] No such file or directory: '/data/products.csv'
+
+Error loading customers: [Errno 2] No such file or directory: '/data/customers.csv'
+
