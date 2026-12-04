@@ -1,43 +1,48 @@
 # The Blind Men and the Elephant
 
-A university research project investigating how fragmented information, communication and auditing affect AI business analysis. The original Olist data and restricted views are prepared. See the [Stage 2 review](docs/stage-2.md) for the dataset inventory, data-quality findings and verified worker isolation.
+An exploratory Business Analytics project asking how fragmented information, communication and AI auditing affect autonomous analysis of Olist customer reviews. The researcher originated and oversaw the investigation; Codex supported engineering, verification and report preparation. Experimental agents ran separately using local Qwen3 8B through Ollama.
 
-Start with [the research plan](plan.md), [the development log](docs/development-log.md) and [the approved architecture](docs/stage-0.md). Standing instructions for developers are in [AGENTS.md](AGENTS.md).
+## Start here
 
-The [Stage 3 review](docs/stage-3.md) documents the first local autonomous analyst, its verified results, failed attempts, and instructions to repeat the run.
+1. Read the [analysis](submission/course-submission/analysis.pdf) and [verification/reflection](submission/course-submission/verification-and-reflection.pdf). Editable Markdown versions are alongside them.
+2. Inspect the [reviewed claim register](submission/course-submission/claim-register.csv) and [resource usage](submission/course-submission/resource-usage.json).
+3. Follow the [method and evidence guide](docs/experiment-method.md) to inspect actual code, model calls, messages and checks.
 
-## Repeat the foundation check
+One exploratory run of each condition was completed. The results include real analyst and Auditor mistakes, a failed full-information discovery step, and separate original-data business calculations. They do not establish that one communication architecture is best.
 
-From the repository folder on the researcher's Mac:
+## What to submit
+
+The single final folder is **submission/course-submission/**. It contains two four-page reports, editable sources, the reviewed claims, resource totals, actual offline test output, checksums and **evidence-and-source.zip**. The ZIP contains current project code/documentation, measured and development-run evidence, verification outputs and the final reports. Raw CSVs, derived data copies, model weights, credentials, the virtual environment and Git history are excluded.
+
+**Git alone does not include the experiment records:** results/ and ZIPs are deliberately ignored. Attach evidence-and-source.zip alongside the reports/repository when submitting. A complete copy of the local project additionally retains the original download and prepared restricted data. Obtain the publisher's dataset to reproduce on another computer; see the instructions below.
+
+## Repository map
+
+| Location | Contents |
+|---|---|
+| plan.md | Research question, original design and declared exploratory scope |
+| config/ and prompts/ | Data allowlists, model/budget configuration and role instructions |
+| src/ and worker/ | Preparation, isolated execution, orchestration, reports and packaging |
+| tests/ | Offline regression tests and separately invoked synthetic prompt trials |
+| verification/ | Independent source-data calculations and archive/claim checks |
+| data/raw/ | Untouched original Olist ZIP and nine CSVs; excluded from Git/bundle |
+| data/derived/restricted/ | Verified role views; excluded from Git/bundle |
+| results/ | Actual measured, development and failed runs; included in evidence ZIP |
+| submission/course-submission/ | Final reports and reviewer evidence |
+| docs/ | Method, data guide, local instructions and concise development history |
+| mistakes.md | Confirmed agent mistakes, detection methods and correction outcomes |
+| AGENTS.md | Standing instructions for development; experimental prompts are in prompts/ |
+
+## Checks and reproduction
+
+Use the recorded Python 3.14.6 environment. The controller and offline tests use the standard library and Git; pandas/numpy are in the Docker worker. ReportLab is needed only for PDF export. No model is called by this offline test command:
 
 ```sh
-/opt/anaconda3/bin/python3.14 -m venv --without-pip .venv
-.venv/bin/python -m unittest discover -s tests -v
-git status --short --branch
+.venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-On another computer, use Python 3.14.6 to create the environment. The foundation uses the Python standard library and Git. No packages, credentials, data downloads or model calls are needed for these checks.
+The latest result is [test-results.txt](submission/course-submission/test-results.txt). There are 25 tests. Actual isolation and frozen-study checks are recorded in the evidence archive; passing software tests does not establish analytical correctness.
 
-## Where work belongs
+Read [run-locally.md](docs/run-locally.md) for installing prerequisites, preparing the dataset and running a **new** study. New runs must be independently reviewed. The measured archive is results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/; it remains unchanged.
 
-| Location | Purpose |
-|---|---|
-| config/ and prompts/ | Future experiment settings and shared agent instructions |
-| data/raw/ | Untouched original download contents |
-| data/derived/restricted/ | Future per-role data extracts |
-| src/ and tests/ | Implementation and engineering checks |
-| results/ | Local run archives including logs, transcripts and claim registers |
-| verification/ | Independent verification methods |
-| docs/ and mistakes.md | Stage handoffs, decisions and confirmed mistakes |
-
-Git ignores research data, run outputs and common credential files. This protects ordinary Git staging. Access controls for experimental workers and backups for the research archive belong to later stages.
-
-Review the [analyst repairs and fresh synthetic checks](docs/analyst-repair-review.md) before approving Stage 4. The current controller preserves evidence warnings for independent review.
-
-## Completed submission package
-
-See [the completion review](docs/completion-review.md) and [the final report](submission/study-ce437b3a344140d4b98cd46589d38702/report.md). The same folder contains report.pdf, claim-register.csv, resource-usage.json and the evidence/source ZIP. Read [local reproduction instructions](docs/run-locally.md) to create another run without a development chat. The measured study is exploratory with one run per condition; it includes real analytical failures and independent verification.
-
-## Course-facing first-person reports
-
-The latest course format is [the analysis](submission/course-submission/analysis.md) and [the verification/reflection record](submission/course-submission/verification-and-reflection.md). PDF versions are in the same folder. Original experimental outputs and the technical report are preserved.
+Stage-approval handoffs, superseded narrative drafts and duplicate technical exports were removed for submission. Original experimental reports, failures, prompt trials and source snapshots are retained. The [development record](docs/development-log.md) summarises the history without the approval correspondence. Further work awaits the researcher's office-hours review.

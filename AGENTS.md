@@ -2,7 +2,7 @@
 
 Read plan.md and the most recent entry in docs/development-log.md when resuming. The researcher approves each stage separately. Before starting each stage, present its scope, proposed work, deliverables, checks for success and any material cost or research-design decisions. Wait for explicit approval of that plan. At the end, present actual results for a second review. Complete only the approved stage, show checks and actual outcomes, list changes and limitations, give manual review steps, then stop. Stage 9 requires explicit approval for the main experiment. Keep local checkpoints and obtain authorisation before publishing. At each recommended commit checkpoint, give the researcher a ready-to-copy Git commit message describing the verified work.
 
-The developer builds and tests the system. Experimental findings must come from separate model sessions. Use Olist exclusively. Preserve original data, earlier runs and report versions. Keep data, credentials and run archives out of version control. Preserve prompts, settings, code, seeds, environment versions, observable model outputs, allowed information, resource use and tool results per run.
+The developer builds and tests the system. Experimental findings must come from separate model sessions. Use Olist exclusively. Preserve original data and earlier experimental runs. The researcher authorised removing superseded narrative report drafts and stage handoffs during submission cleanup on 4 December 2026. Preserve experimental initial, pre-audit and post-audit reports. Keep data, credentials and run archives out of version control. Preserve prompts, settings, code, seeds, environment versions, observable model outputs, allowed information, resource use and tool results per run.
 
 All analysts share analytical instructions, model settings and tools. Keep analytical choices autonomous. Enforce data permissions outside the model. Use fresh contexts and isolate stages of communication. Freeze initial findings before communication and the preliminary report before audit. Preserve dissent.
 
@@ -24,7 +24,7 @@ For each confirmed mistake the researcher wants to prevent, append a general pre
 
 ## Deadline completion task
 
-The researcher authorised completing the compressed exploratory experiment and submission report in one task on 3 December 2026. Follow docs/completion-scope.md for this task. Preserve all prior runs and report unsupported claims and failures honestly. Publishing remains separately authorised.
+The researcher authorised completing the compressed exploratory experiment and submission report in one task on 3 December 2026. The completed scope is documented in docs/experiment-method.md. Preserve all prior runs and report unsupported claims and failures honestly. Publishing remains separately authorised.
 
 ## Lessons for future versions after the frozen study
 
@@ -33,3 +33,7 @@ M004–M010 document measured errors. Future work should expose a dependable fil
 ## Course brief interpretation
 
 On 4 December the researcher clarified that the professor's brief provides direction and creative alternatives are encouraged. Retain the actual Qwen/custom-harness disclosure. Do not treat the suggested OpenCode/GPT-OSS setup as a new mandatory migration or request the same approval again. Use the analysis and verification/reflection structure for the course-facing reports.
+
+## Submission cleanup and current pause
+
+The researcher authorised removing redundant stage-approval documents and old narrative report exports while preserving experimental evidence. Use README.md, docs/experiment-method.md, docs/data-guide.md and the concise development log for orientation. The final deliverables are in submission/course-submission/. All run logs, failed attempts, tests, raw data and sealed source snapshots remain. Do not start new experiments, UI or visualisation work until the researcher decides after office hours. Give a commit message at the checkpoint; do not commit or publish without authorisation.

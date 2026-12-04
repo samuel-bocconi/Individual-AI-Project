@@ -1,0 +1,38 @@
+Offline project checks after submission cleanup, 4 December 2026
+Command: .venv/bin/python -B -m unittest discover -s tests -v
+No model calls or live analytical runs.
+
+test_bad_evidence_reference_rejected (test_analyst.AnalystTests.test_bad_evidence_reference_rejected) ... ok
+test_incomplete_decision_rejected (test_analyst.AnalystTests.test_incomplete_decision_rejected) ... ok
+test_incomplete_run_sealed (test_analyst.AnalystTests.test_incomplete_run_sealed) ... /var/folders/0c/_d6bm925425_8b3gtfv6j2600000gn/T/tmp4a85t2ag/results/development/analyst-209502e57e9e4d918f0e33f9add9f0f1
+ok
+test_timeout_and_output_limit (test_analyst.AnalystTests.test_timeout_and_output_limit) ... ok
+test_worker_stderr_and_exit_preserved (test_analyst.AnalystTests.test_worker_stderr_and_exit_preserved) ... ok
+test_isolated_python_environment (test_foundation.FoundationTests.test_isolated_python_environment) ... ok
+test_repository_layout (test_foundation.FoundationTests.test_repository_layout) ... ok
+test_research_code_and_layout_trackable (test_foundation.FoundationTests.test_research_code_and_layout_trackable) ... ok
+test_sensitive_paths_ignored (test_foundation.FoundationTests.test_sensitive_paths_ignored) ... ok
+test_colon_and_label_only_statement (test_numeric_evidence.EvidenceTests.test_colon_and_label_only_statement) ... ok
+test_exact_multiline_output_supported (test_numeric_evidence.EvidenceTests.test_exact_multiline_output_supported) ... ok
+test_list_numbers_are_not_research_quantities (test_numeric_evidence.EvidenceTests.test_list_numbers_are_not_research_quantities) ... ok
+test_qualitative_report_allowed_after_schema_inspection (test_numeric_evidence.EvidenceTests.test_qualitative_report_allowed_after_schema_inspection) ... ok
+test_rounding_and_filenames (test_numeric_evidence.EvidenceTests.test_rounding_and_filenames) ... ok
+test_wrong_unit_wrong_value_made_up_quote_and_unregistered_number (test_numeric_evidence.EvidenceTests.test_wrong_unit_wrong_value_made_up_quote_and_unregistered_number) ... ok
+test_changed_role_value_rejected (test_preparation.PreparationTests.test_changed_role_value_rejected) ... ok
+test_foreign_file_rejected (test_preparation.PreparationTests.test_foreign_file_rejected) ... ok
+test_lossless_projections (test_preparation.PreparationTests.test_lossless_projections) ... ok
+test_raw_change_detected (test_preparation.PreparationTests.test_raw_change_detected) ... ok
+test_review_scores_only_in_customer_fragment (test_preparation.PreparationTests.test_review_scores_only_in_customer_fragment) ... ok
+test_return_flag_differs_from_repair_proxy (test_prompt_fixture.PromptFixtureTests.test_return_flag_differs_from_repair_proxy) ... ok
+test_audit_follows_preliminary_report (test_study.StudyTests.test_audit_follows_preliminary_report) ... ok
+test_baseline_is_one_actor (test_study.StudyTests.test_baseline_is_one_actor) ... ok
+test_central_routes_and_clarification (test_study.StudyTests.test_central_routes_and_clarification) ... ok
+test_peer_condition_has_no_supervisor_or_auditor (test_study.StudyTests.test_peer_condition_has_no_supervisor_or_auditor) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.482s
+
+OK
+items: 3 input -> 3 per projection; role column selection only
+items: 3 input -> 3 per projection; role column selection only
+items: 3 input -> 3 per projection; role column selection only

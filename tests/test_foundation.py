@@ -23,7 +23,7 @@ class FoundationTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).is_dir())
         for name in ("README.md", "AGENTS.md", "plan.md", "mistakes.md",
-                     "docs/stage-0.md", "docs/development-log.md"):
+                     "docs/experiment-method.md", "docs/data-guide.md", "docs/development-log.md"):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).read_text().strip())
 
