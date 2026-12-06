@@ -34,7 +34,7 @@ The earlier [SQL/standard-library reference](results/reference-accc5624208f/repo
 
 To regenerate that supporting reference, run benchmark/analyse.py and then benchmark/verify.py with the new result directory it prints. Verification is write-once. For the professor's own-method analysis, use sample/order_ids.csv, sample/manifest.json and the unchanged original CSVs; no benchmark conclusions are included in the prepared sample data.
 
-## How to compare the future scenarios
+## Comparing scenarios with the benchmark
 
 Compare definitions/populations before comparing numbers. Check a scenario's raw-data claim through its code/output, not simply whether it matches this report. Record correct findings, unsupported claims, omissions, unresolved gaps and valid alternatives separately. Verify novel agent insights absent from this benchmark. Assess whether integrations truly require multiple views, whether errors spread, and whether C's criticisms/revisions are correct. A changed cohort or defensible alternative method is not automatically an error. This benchmark does not exhaust review text, distance, seller effects or every multivariate explanation.
 

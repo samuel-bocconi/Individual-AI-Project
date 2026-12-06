@@ -15,13 +15,19 @@ The business question is: **what factors are associated with negative customer r
 
 Analysts share a core prompt, model and tools. They choose their features, hypotheses, cleaning and methods within an explicit Explore → Clean → Engineer → Analyse → Communicate/Synthesise → Verify → Revise → Report workflow. Docker enforces initial data boundaries. Later information exchange uses controlled, order-linked feature releases. Conclusions are observational; agreement or successful code execution is not proof of correctness.
 
-## Status and reading order
+## Results and reading order
 
-The outcome-blind **5% order sample and researcher-led benchmark are ready for review**. It contains **4,972 orders, 4,961 review records, 5,723 items and 5,162 payments**. Repeated records remain intact. The linked geolocation table retains 480,897 records: this is an order sample, not a separate 5% sample of every table.
+The benchmark and the scenario comparison use the **same frozen 5% order sample**. Earlier full-data runs were development work. The sample contains 4,972 orders, 4,961 reviews, 5,723 items and 5,162 payments.
 
-Read [the benchmark guide](benchmark/README.md), [the executed human-benchmark notebook](benchmark/human_benchmark.ipynb), [the claim register](benchmark/results/reference-accc5624208f/claim-register.csv), and [verification results](benchmark/results/reference-accc5624208f/verification.json). All **892 numerical/sample-preservation checks** and **49 offline tests** passed. Four actual sample data mounts and synthetic coverage/loader/replay checks passed. **A deadline-limited paired A-D comparison has now finished. A and D submitted reports; B and C lack accepted final syntheses.** Read [the comparison](reports/sample-comparison.md), [original scenario outputs](reports/scenario-A.md), [resource totals](reports/sample-resources.csv) and [technical errors](mistakes.md). The common initial reports were reused across A/B/C and C audited B’s exact dossier. The reduced output budget caused report/audit failures, which are preserved in the evidence archive. The primary benchmark is now a 25-cell executed notebook with six figures and 410 successful cross-checks against that supporting reference. Researcher review remains pending; Codex assisted implementation, and this is not an independent human ground truth.
+A and D produced reports. B's final editor, C's Auditor and C's final editor exhausted their reduced response budgets. A failed to integrate available review evidence; D's principal percentage was wrong. The submission is an exploratory paired case with incomplete outputs and unequal resources.
 
-The shared agent interface now shows release coverage, low-cardinality group counts and losses on both sides of standard pandas merges. These are non-blocking diagnostics; they do not choose an analytical method or certify an association. Historical agent errors remain in [mistakes.md](mistakes.md); the benchmark does not establish agent reliability. The [method](docs/method.md), [research plan](plan.md), [development record](docs/development.md) and [validation summary](artifacts/validation-summary.json) describe scope and limitations.
+1. Read the [final report draft](reports/final-report.md).
+2. Explore the [executed benchmark notebook](benchmark/human_benchmark.ipynb).
+3. Inspect the [scenario comparison and original outputs](reports/sample-comparison.md).
+4. Review [technical mistakes](mistakes.md), [source-data checks](reports/sample-checks.json) and [resource totals](reports/sample-resources.csv).
+5. Use [reproduction instructions](docs/reproduce.md) to inspect the sealed evidence or run the software.
+
+The notebook has 25 cells and six figures. Forty-nine offline tests, 892 supporting benchmark/sample checks and 410 notebook comparisons passed. These checks do not certify agent conclusions. Codex assisted implementation, checking and drafting; researcher review of the submission is pending.
 
 ## Repository map
 
@@ -33,14 +39,14 @@ The shared agent interface now shows release coverage, low-cardinality group cou
 | src/archive.py | Compressed evidence export and hash/seal verification |
 | config/ and prompts/ | Research inputs, limits, table permissions and role instructions |
 | tests/ | Offline regressions and explicitly invoked synthetic/live-model checks, including guided sharing usability |
-| artifacts/ | Readable validation summary, tests and one compressed audit bundle |
+| artifacts/ | Readable validation summary, tests and two compressed evidence bundles |
 | sample/ | Frozen order IDs, source fingerprints and exact extraction rules |
 | benchmark/ | Executed human-readable notebook, its saved tables, and supporting original-data reference/checking code |
-| reports/ | Reserved for analysis, technical verification and personal reflection |
+| reports/ | Final report draft, comparison, original scenario outputs and verification |
 | data/raw/ and data/derived/ | Untouched originals and generated views; local, excluded from Git |
 | results/ | Expanded run records; local, excluded from Git |
 
-Detailed logs are **preserved in the evidence ZIP**, not spread across thousands of Git files. Final benchmark and research outputs will be directly readable in their folders. A compressed bundle is a packaging choice, not a substitute for verification.
+Detailed logs are **preserved in the evidence ZIP**, not spread across thousands of Git files. Benchmark and scenario reports are directly readable in their folders. A compressed bundle is a packaging choice, not a substitute for verification.
 
 ## Setup and execution
 

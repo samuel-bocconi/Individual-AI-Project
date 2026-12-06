@@ -337,5 +337,6 @@
     "scenarios_run": false,
     "source_and_execution_receipt": "results/development/human-notebook-20261206-135319",
     "limits": "Same Codex assistant authored notebook/reference/checks. Numerical agreement does not prove causal interpretation or independent human judgement."
-  }
+  },
+  "document_scope": "Historical engineering and benchmark checkpoints. Current scenario outcomes are in reports/sample-comparison.md; current notebook has 25 cells. Historical checkpoint hashes describe their saved versions."
 }
