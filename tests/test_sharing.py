@@ -43,7 +43,9 @@ class SharingTests(unittest.TestCase):
     def test_wrapper_contains_no_analysis_and_unknown_id_rejected(self):
         program=tools.worker_program("print(load_table('not_delivered'))",[])
         with self.assertRaisesRegex(ValueError,'Unknown delivered'):
-            with patch.dict(sys.modules,{'pandas':object()}):exec(program,{})
+            from types import SimpleNamespace
+            stub=SimpleNamespace(merge=lambda left,right:None,DataFrame=type('Frame',(),{}))
+            with patch.dict(sys.modules,{'pandas':stub}):exec(program,{})
         publication=tools.worker_program("result = 'not_a_dataframe'",[],True)
         self.assertIn('/exports/features.csv',publication)
         self.assertIn('DataFrame named result',publication)

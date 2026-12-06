@@ -4,8 +4,49 @@ items: 3 input -> 3 per projection; role column selection only
 items: 3 input -> 3 per projection; role column selection only
 B customer independent report
 B customer independent report
+orders: 10 -> 2; Selected order IDs; no outcome/status filter
+customers: 10 -> 2; Customers linked by customer_id, not all orders of the same person
+order_items: 20 -> 4; All items belonging to selected orders
+order_reviews: 20 -> 4; All linked rows; preserve repeated reviews/payments
+order_payments: 20 -> 4; All linked rows; preserve repeated reviews/payments
+products: 10 -> 2; Products used by selected items
+sellers: 10 -> 2; Sellers used by selected items
+product_category_name_translation: 1 -> 1; Translations for retained categories; unmatched categories stay in products
+geolocation: 20 -> 4; All geolocation rows for retained customer/seller postal prefixes; duplicates preserved
+customers: 2 input -> 2 per projection; role column selection only
+geolocation: 4 input -> 4 per projection; role column selection only
+order_items: 4 input -> 4 per projection; role column selection only
+order_payments: 4 input -> 4 per projection; role column selection only
+order_reviews: 4 input -> 4 per projection; role column selection only
+orders: 2 input -> 2 per projection; role column selection only
+products: 2 input -> 2 per projection; role column selection only
+sellers: 2 input -> 2 per projection; role column selection only
+product_category_name_translation: 1 input -> 1 per projection; role column selection only
+Sample ready: prep-83eb8240ef02eb4a3a956d6c5b720115
+Existing frozen sample verified: prep-83eb8240ef02eb4a3a956d6c5b720115
+orders: 10 -> 2; Selected order IDs; no outcome/status filter
+customers: 10 -> 2; Customers linked by customer_id, not all orders of the same person
+order_items: 20 -> 4; All items belonging to selected orders
+order_reviews: 20 -> 4; All linked rows; preserve repeated reviews/payments
+order_payments: 20 -> 4; All linked rows; preserve repeated reviews/payments
+products: 10 -> 2; Products used by selected items
+sellers: 10 -> 2; Sellers used by selected items
+product_category_name_translation: 1 -> 1; Translations for retained categories; unmatched categories stay in products
+geolocation: 20 -> 4; All geolocation rows for retained customer/seller postal prefixes; duplicates preserved
+customers: 2 input -> 2 per projection; role column selection only
+geolocation: 4 input -> 4 per projection; role column selection only
+order_items: 4 input -> 4 per projection; role column selection only
+order_payments: 4 input -> 4 per projection; role column selection only
+order_reviews: 4 input -> 4 per projection; role column selection only
+orders: 2 input -> 2 per projection; role column selection only
+products: 2 input -> 2 per projection; role column selection only
+sellers: 2 input -> 2 per projection; role column selection only
+product_category_name_translation: 1 input -> 1 per projection; role column selection only
+Sample ready: prep-83eb8240ef02eb4a3a956d6c5b720115
 B customer evidence_reply_0001 unresolved
 test_original_seals_and_changed_archive_content (test_archive.ArchiveTests.test_original_seals_and_changed_archive_content) ... ok
+test_cluster_bootstrap_preserves_within_order_reviews (test_benchmark.BenchmarkTests.test_cluster_bootstrap_preserves_within_order_reviews) ... ok
+test_repeated_items_and_reviews_do_not_multiply_and_timestamps_differ (test_benchmark.BenchmarkTests.test_repeated_items_and_reviews_do_not_multiply_and_timestamps_differ) ... ok
 test_changed_role_value_rejected (test_data.PreparationTests.test_changed_role_value_rejected) ... ok
 test_foreign_file_rejected (test_data.PreparationTests.test_foreign_file_rejected) ... ok
 test_lossless_projections (test_data.PreparationTests.test_lossless_projections) ... ok
@@ -41,6 +82,9 @@ test_seal_has_no_self_reference_but_includes_nested_seals (test_protocol.Protoco
 test_a_claimed_check_requires_successful_observed_execution (test_protocol.VerificationRecordTests.test_a_claimed_check_requires_successful_observed_execution) ... ok
 test_timeout_and_output_limit (test_runtime.RuntimeTests.test_timeout_and_output_limit) ... ok
 test_worker_stderr_and_exit_preserved (test_runtime.RuntimeTests.test_worker_stderr_and_exit_preserved) ... ok
+test_hash_selection_is_reorder_invariant_and_blind (test_sample.SampleTests.test_hash_selection_is_reorder_invariant_and_blind) ... ok
+test_linked_sample_preserves_multiplicity_and_regenerates (test_sample.SampleTests.test_linked_sample_preserves_multiplicity_and_regenerates) ... ok
+test_partial_constant_release_warns_without_altering_values (test_sample.SampleTests.test_partial_constant_release_warns_without_altering_values) ... ok
 test_form_keeps_all_fields_required_and_empty_target (test_sharing.SharingTests.test_form_keeps_all_fields_required_and_empty_target) ... ok
 test_multi_case_driver_saves_combined_outcomes_once (test_sharing.SharingTests.test_multi_case_driver_saves_combined_outcomes_once) ... ok
 test_reply_sources_do_not_leak_other_roles_or_conditions (test_sharing.SharingTests.test_reply_sources_do_not_leak_other_roles_or_conditions) ... ok
@@ -51,9 +95,17 @@ test_unavailable_reply_preserves_actual_reason_without_invented_report (test_sha
 test_wrapper_contains_no_analysis_and_unknown_id_rejected (test_sharing.SharingTests.test_wrapper_contains_no_analysis_and_unknown_id_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 0.804s
+Ran 49 tests in 0.770s
 
 OK
 
-Actual live Docker check: results/development/protocol-v2-engineering-e400b1453f3549dea2cca097fe0928b4
-Four boundaries, released-table integration, unknown-ID rejection and fixed-snapshot replay passed; zero model calls.
+Current numerical/reference verification: benchmark/results/reference-accc5624208f/verification.json
+Actual sampled-role mounts: results/development/sample-boundaries-ee6241b1549544aa82581e40095f220d/isolation.json
+Synthetic missing-comparison/merge/loader/replay checks: results/development/protocol-v2-engineering-898132408d80471a9a7c2d561fd09a11
+No model inference or A-D scenario runs in this checkpoint.
+
+Notebook checkpoint: 16 code cells executed in a fresh kernel; six figures; zero error outputs.
+410 notebook numerical cross-checks passed against the previously verified reference.
+Visual review: six initial plots inspected; timing-label correction rechecked.
+Execution record: results/development/human-notebook-20261206-135319
+No scenarios/model calls. Existing 49 offline tests belong to the unchanged core/reference checkpoint.

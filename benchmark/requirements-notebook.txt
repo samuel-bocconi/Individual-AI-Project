@@ -1,0 +1,7 @@
+# Tested notebook environment: Python 3.14.6. Separate from the stdlib experiment controller.
+pandas==3.0.3
+numpy==2.4.6
+matplotlib==3.11.0
+nbformat==5.10.4
+nbclient==0.11.0
+ipykernel==6.31.0

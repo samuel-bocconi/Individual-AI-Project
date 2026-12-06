@@ -1,0 +1,11 @@
+operation,input_rows,output_rows,grain,reason
+order_items -> item_totals,5723,4929,one row per order after aggregation,Aggregate one-to-many rows before attaching reviews
+order_payments -> payment_totals,5162,4972,one row per order after aggregation,Aggregate one-to-many rows before attaching reviews
+orders + customer + item/payment aggregates,4972,4972,order,Validated unique dimensions; left joins preserve all sampled orders
+reviews LEFT JOIN order_features,4961,4961,original review record,Repeated reviews preserved; no raw item/payment join
+valid review score filter,4961,4961,review record,Exclude scores outside integers 1-5; excluded=0
+primary known-timing delivered cohort,4961,4798,review record,Exclude non-delivered/unknown-invalid timing from this contrast only
+response on/after delivery sensitivity,4798,4552,review record,Exclude responses before actual delivery or missing response timing
+equal-order weighting sensitivity,4798,4774,order,"Within-order average; preserves all eligible orders, changes weighting explicitly"
+supported year/region strata,4798,4789,review record,Require at least five review records in both late and on-time groups
+on-time commercial cohort,4798,4481,review record,Restrict commercial sensitivity to on-time delivered orders

@@ -68,6 +68,7 @@ def collect_features(directory, run, stem, allowed_ids, *, max_bytes=33554432, m
     if any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,63}', c) for c in columns):
         raise ValueError('Use short alphanumeric feature names')
     seen = set()
+    profiles={c:{'blank_rows':0,'value_counts':{}} for c in columns[1:]}
     for row in reader:
         if None in row or any(v is None or len(v) > 256 or '\x00' in v for v in row.values()):
             raise ValueError('Malformed row or oversized/text-heavy feature value')
@@ -75,6 +76,12 @@ def collect_features(directory, run, stem, allowed_ids, *, max_bytes=33554432, m
         if not key or key in seen or key not in allowed_ids:
             raise ValueError('Feature order_id must be unique and available to this actor')
         seen.add(key)
+        for col,profile in profiles.items():
+            value=row[col]
+            if not value.strip():profile['blank_rows']+=1
+            elif profile['value_counts'] is not None:
+                counts=profile['value_counts'];counts[value]=counts.get(value,0)+1
+                if len(counts)>10:profile['value_counts']=None
         if len(seen) > max_rows:
             raise ValueError('Feature row limit exceeded')
     if not seen:
@@ -82,7 +89,15 @@ def collect_features(directory, run, stem, allowed_ids, *, max_bytes=33554432, m
     target = run / (stem + '--features.csv')
     with target.open('xb') as stream:
         stream.write(data)
-    return [{'file': target.name, 'rows': len(seen), 'columns': columns, 'sha256': digest(target),
+    warnings=[]
+    if len(seen)<len(allowed_ids):warnings.append('Release omits available order identifiers; do not infer missing outcomes are zero.')
+    for col,profile in profiles.items():
+        if profile['value_counts'] is not None and len(profile['value_counts'])<=1:
+            warnings.append('Only one or no nonblank value in '+col+'; a comparison group may be absent.')
+    return [{'available_order_ids':len(allowed_ids),'omitted_available_order_ids':len(allowed_ids)-len(seen),
+             'coverage_definition':'Distinct order IDs in permitted raw/evidence files, not an analytical denominator.',
+             'column_profiles':profiles,'coverage_warnings':warnings,
+             'file': target.name, 'rows': len(seen), 'columns': columns, 'sha256': digest(target),
              'validation': 'transport, shape and allowed keys only; analytical validity unverified'}]
 
 
@@ -195,6 +210,7 @@ def worker_program(code, tables, publish=False):
     """Add transport helpers only; no feature definitions or statistical algorithm."""
     paths={item['table_id']:'/evidence/'+item['file'] for item in tables}
     prefix="import pandas as _tool_pd\n_tool_paths="+repr(paths)+"\n"
+    prefix+=MERGE_DIAGNOSTICS
     prefix+='def load_table(table_id):\n'
     prefix+='    if table_id not in _tool_paths: raise ValueError("Unknown delivered table ID")\n'
     prefix+='    table = _tool_pd.read_csv(_tool_paths[table_id], dtype={"order_id": str})\n'
@@ -243,3 +259,41 @@ def replay_evidence(origin):
         if path.parent!=folder or path.is_symlink() or digest(path)!=value:
             raise ValueError('Replay evidence changed')
     return folder
+
+
+MERGE_DIAGNOSTICS = r"""
+import json as _tool_json
+import inspect as _tool_inspect
+_tool_original_merge = _tool_pd.merge
+_tool_merge_signature = _tool_inspect.signature(_tool_original_merge)
+def _tool_frame_profile(frame):
+    info={"rows":len(frame)}
+    if isinstance(frame,_tool_pd.DataFrame):
+        if "order_id" in frame.columns:
+            info["unique_nonblank_order_ids"]=int(frame["order_id"].dropna().nunique())
+        groups={}
+        for col in frame.columns:
+            series=frame[col]
+            if not isinstance(series,_tool_pd.Series):continue
+            values=series.dropna().astype(str)
+            if values.nunique()<=10:
+                groups[str(col)]={"nonmissing_value_counts":{str(k):int(v) for k,v in values.value_counts().items()},
+                                  "missing_rows":int(series.isna().sum())}
+        info["low_cardinality_columns"]=groups
+    return info
+def _tool_merge(left,right,*args,**kwargs):
+    bound=_tool_merge_signature.bind_partial(left,right,*args,**kwargs)
+    print("COVERAGE_JOIN_INPUT:",_tool_json.dumps({"left":_tool_frame_profile(left),"right":_tool_frame_profile(right),
+          "how":bound.arguments.get("how","inner"),"on":bound.arguments.get("on"),
+          "validate":bound.arguments.get("validate")},default=str))
+    result=_tool_original_merge(left,right,*args,**kwargs)
+    info=_tool_frame_profile(result)
+    for side,frame in (("left",left),("right",right)):
+        if isinstance(frame,_tool_pd.DataFrame) and "order_id" in frame.columns and "order_id" in result.columns:
+            info[side+"_order_ids_absent_after_join"]=len(set(frame.order_id.dropna())-set(result.order_id.dropna()))
+    info["meaning"]="Observed join coverage only. Check the intended grain, group sizes and exclusions before making a comparison."
+    print("COVERAGE_JOIN_RESULT:",_tool_json.dumps(info,default=str))
+    return result
+_tool_pd.merge=_tool_merge
+_tool_pd.DataFrame.merge=lambda self,right,*args,**kwargs:_tool_merge(self,right,*args,**kwargs)
+"""

@@ -73,6 +73,10 @@ d=a.merge(b,on='order_id',validate='one_to_one')
 assert len(d)==3
 assert d.loc[d.late==1,'negative'].mean()==1
 assert d.loc[d.late==0,'negative'].mean()==0.5
+# Engineering test only: emulate a published outcome table containing positives alone.
+incomplete=a.loc[a.negative==1].merge(b,on='order_id',validate='one_to_one')
+assert len(incomplete)==2 and not (incomplete.negative==0).any()
+print('MISSING_COMPARISON: no negative=0 group; between-group association unsupported')
 print('synthetic integration: passed; 3 orders; source CSVs unavailable to synthesis worker')
 """
         stem=run/'integration';stem.with_suffix('.py').write_text(code);name='v2-integration-'+uuid4().hex
@@ -87,6 +91,8 @@ print('synthetic integration: passed; 3 orders; source CSVs unavailable to synth
         stem.with_suffix('.executed.py').write_text(program)
         result=core.execute(experiment.launch(docker,image,empty,snapshot,integration_export,program,name),docker,name,stem)
         assert result['exit']==0 and not result['stop'],stem.with_suffix('.stderr').read_text()
+        diagnostics=[json.loads(line.split(':',1)[1]) for line in stem.with_suffix('.stdout').read_text().splitlines() if line.startswith('COVERAGE_JOIN_RESULT:')]
+        assert any(row.get('right_order_ids_absent_after_join')==1 and row['low_cardinality_columns']['negative']['nonmissing_value_counts']=={'1':2} for row in diagnostics)
         (incoming/'later.csv').write_text('order_id,extra\no1,9\n')
         exact=tools.replay_evidence({'origin_phase':str(run),'script_path':str(stem.with_suffix('.py'))})
         replay_stem=run/'replay';replay_stem.with_suffix('.py').write_text(program)

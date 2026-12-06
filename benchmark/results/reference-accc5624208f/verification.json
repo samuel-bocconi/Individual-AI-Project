@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-06T13:23:02.837294+00:00",
+  "checks": 892,
+  "failed": 0,
+  "status": "passed",
+  "analysis_manifest_sha256": "9f04b4b7f99ede99535d22c6dffd0c55b483ddeda9c246e376b73e4e41c1a2fc",
+  "verification_script_sha256": "ed79a4bc1b41b5092b200d5d173fce4de37ad72ffa8638b3c5aa3459372d1863",
+  "verification_csv_sha256": "4f6d42813a2c7fe33767c87a2dbc2c6b9515a6d8dcfbfa92c72f60f55b45f706",
+  "analysis_planned_verifier_sha256": "ed79a4bc1b41b5092b200d5d173fce4de37ad72ffa8638b3c5aa3459372d1863",
+  "verification_scope_extended_after_analysis": false,
+  "researcher_review": "pending",
+  "method": "Separately implemented calculations against original CSVs selected by frozen IDs; no SQL feature-builder functions or expanded feature matrix reused.",
+  "limits": "Same Codex assistant authored both implementations and shared definitions. This checks specified numerical outputs and bootstrap computation, not causal identification, completeness of hypotheses or every narrative judgement."
+}

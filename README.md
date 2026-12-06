@@ -17,9 +17,11 @@ Analysts share a core prompt, model and tools. They choose their features, hypot
 
 ## Status and reading order
 
-The current evidence interface supports bounded requests, Python-generated table publication and loading by delivered table ID. Forty-four offline tests pass. Actual Docker checks cover four data boundaries, released-table integration, unknown-ID rejection and fixed-snapshot replay. Guided local-model tests demonstrate peer requesting/publication and a correct tiny descriptive comparison, Supervisor loading of two requested tables with an incomplete comparison, and correct handling of absent satisfaction. These are engineering checks, not Olist scenario results.
+The outcome-blind **5% order sample and researcher-led benchmark are ready for review**. It contains **4,972 orders, 4,961 review records, 5,723 items and 5,162 payments**. Repeated records remain intact. The linked geolocation table retains 480,897 records: this is an order sample, not a separate 5% sample of every table.
 
-Analytical reliability remains unconfirmed: an earlier known-answer numerical test failed, and actual trials retain false absence claims, incomplete releases and weak checking. Read [the validation summary](artifacts/validation-summary.json), [the method](docs/method.md), [the research plan](plan.md), and [technical mistakes](mistakes.md). The [development record](docs/development.md) explains earlier work and corrections. No Olist subsample, researcher benchmark or new main A-D block has started. The retired implementation/reports are backed up outside this checkout.
+Read [the benchmark guide](benchmark/README.md), [the executed human-benchmark notebook](benchmark/human_benchmark.ipynb), [the claim register](benchmark/results/reference-accc5624208f/claim-register.csv), and [verification results](benchmark/results/reference-accc5624208f/verification.json). All **892 numerical/sample-preservation checks** and **49 offline tests** passed. Four actual sample data mounts and synthetic coverage/loader/replay checks passed. **No A-D scenarios have been run on this sample.** The primary benchmark is now a 25-cell executed notebook with six figures and 410 successful cross-checks against that supporting reference. Researcher review remains pending; Codex assisted implementation, and this is not an independent human ground truth.
+
+The shared agent interface now shows release coverage, low-cardinality group counts and losses on both sides of standard pandas merges. These are non-blocking diagnostics; they do not choose an analytical method or certify an association. Historical agent errors remain in [mistakes.md](mistakes.md); the benchmark does not establish agent reliability. The [method](docs/method.md), [research plan](plan.md), [development record](docs/development.md) and [validation summary](artifacts/validation-summary.json) describe scope and limitations.
 
 ## Repository map
 
@@ -32,7 +34,8 @@ Analytical reliability remains unconfirmed: an earlier known-answer numerical te
 | config/ and prompts/ | Research inputs, limits, table permissions and role instructions |
 | tests/ | Offline regressions and explicitly invoked synthetic/live-model checks, including guided sharing usability |
 | artifacts/ | Readable validation summary, tests and one compressed audit bundle |
-| benchmark/ | Reserved for the approved researcher/Codex analysis and its outputs |
+| sample/ | Frozen order IDs, source fingerprints and exact extraction rules |
+| benchmark/ | Executed human-readable notebook, its saved tables, and supporting original-data reference/checking code |
 | reports/ | Reserved for analysis, technical verification and personal reflection |
 | data/raw/ and data/derived/ | Untouched originals and generated views; local, excluded from Git |
 | results/ | Expanded run records; local, excluded from Git |
@@ -52,21 +55,21 @@ ollama pull qwen3:8b
 
 Start Docker and Ollama before live checks. The model tag can change; compare recorded model/image digests when repeating a run. Native macOS/Linux are the tested/intended controller interfaces; Windows requires an appropriate POSIX environment. The local model and worker depend on available memory. Model inference needs no provider API key, but consumes local compute.
 
-Obtain the nine CSVs and their matching original ZIP from the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), and place them in data/raw/ with the archive named olist.zip. Original files are never modified. The dataset is published under CC BY-NC-SA 4.0; it is not redistributed here.
+Obtain the nine CSVs and their matching original ZIP from the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), and place them in data/raw/ with the archive named olist.zip. Original files are never modified. The dataset is published under CC BY-NC-SA 4.0; original raw CSVs are excluded from Git. Derived outputs and the compressed benchmark feature trace contain selected Olist fields and retain dataset attribution/licence in the manifests.
 
 ```sh
-.venv/bin/python -B src/prepare_olist.py
-.venv/bin/python -B src/experiment.py --preparation PREP-ID --preflight
+.venv/bin/python -B src/sample_olist.py
+.venv/bin/python -B src/experiment.py --preparation prep-59616ff6e2147d0b6b534e111d27ca4a --preflight
 ```
 
-Preparation prints its verified PREP-ID. Use that actual value. Preflight checks hashes and runtime metadata without inference. config/experiment.json deliberately has no default preparation: inputs must be selected explicitly. After the research block is approved, run all conditions or one separately:
+sample/manifest.json records the frozen preparation ID. The sampler regenerates missing local views from the original CSVs, or verifies an existing exact preparation; it never redraws the sample because outcomes look inconvenient. src/prepare_olist.py remains the full-data preparation utility. Preflight checks hashes and runtime metadata without inference. config/experiment.json deliberately has no default preparation: inputs must be selected explicitly. After the research block is approved, run all conditions or one separately:
 
 ```sh
 .venv/bin/python -B src/experiment.py --preparation PREP-ID
 .venv/bin/python -B src/experiment.py --preparation PREP-ID --condition C
 ```
 
-Each execution gets a fresh directory, contexts, source snapshots, actual model/tool records and usage totals. New outputs require independent checking; the runner does not manufacture verified conclusions. The professor can use the same eventual sample with a different method: its exact IDs, extraction rules and definitions will accompany it.
+Each execution gets a fresh directory, contexts, source snapshots, actual model/tool records and usage totals. New outputs require independent checking; the runner does not manufacture verified conclusions. The professor can use the same sample with a different method: sample/order_ids.csv and sample/manifest.json define its exact inputs. The benchmark code/results are separate and are never supplied to agents.
 
 ## Engineering and audit checks
 

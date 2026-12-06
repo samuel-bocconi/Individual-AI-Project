@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-06T13:17:23.785946+00:00",
+  "kind": "researcher-led-reference",
+  "researcher_review": "pending",
+  "model_calls": 0,
+  "preparation": "prep-59616ff6e2147d0b6b534e111d27ca4a",
+  "sample_manifest_sha256": "e7900c518e0350b4a4fead2f9a24e3cdb0c8a4e7ae4f1b1c080704bdafead174",
+  "selection_sha256": "d15ec05de0354880af16abb1900f5439b066e2f209207b83bf5bbf4e994bda04",
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:30:20) [Clang 20.1.8 ]",
+  "runtime_dependencies": "Python standard library only",
+  "script_sha256": "d8200c7af2e575eeddf337f1d4cc6387d005fcc1eec2816ce2aec3403678d6e5",
+  "verification_script_sha256": "ed79a4bc1b41b5092b200d5d173fce4de37ad72ffa8638b3c5aa3459372d1863",
+  "source_sha256": {
+    "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "olist_geolocation_dataset.csv": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+    "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+  },
+  "thresholds": {
+    "price_quartile_edges": [
+      47.97,
+      89.9,
+      150.0
+    ],
+    "freight_share_quartile_edges": [
+      0.11769104232092119,
+      0.18325606763021543,
+      0.27454545454545454
+    ]
+  },
+  "standardized_risk_difference": 0.5430872127852786,
+  "standardized_review_support": 4789,
+  "strata_excluded_review_rows": 9,
+  "bootstrap": {
+    "unit": "order",
+    "repetitions": 1000,
+    "seed": 42,
+    "interval": "percentile 95%"
+  },
+  "local_trace": "results/benchmarks/reference-accc5624208f",
+  "output_sha256": {
+    "report.md": "95f507d6a7fc0fb40d5b2e30b8b9b49d29c56c1e293aee33f84180aaec4b9f6f",
+    "join-audit.csv": "c32f4cfc8698b6a71ce6c103dc726710fa5cc19d5b9b6e2038bd2494c9acb571",
+    "population.csv": "951126d5dffa36c3fbbfce40ebc3e63c4eb13b7df1cdffe5b18fe8f69ec6b53d",
+    "decisions.jsonl": "fd17afba67b4f4513962ca79baf082a9c7dff0bb3c5c5b19026897f7f2dbd41f",
+    "associations.csv": "86aeb3d9ba14b5c7815ec5f14e832b5529885f27a1bd701f785f0628c10f2380",
+    "contrasts.csv": "1007fa455986844d022dd2fc445d7399a0908728fcbee55096d45a3cd5df06a0"
+  },
+  "trace_note": "Expanded features/source snapshots remain local and are packaged in reviewed evidence; original data and benchmark never enter agent mounts."
+}

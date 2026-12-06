@@ -1,5 +1,5 @@
 {
-  "status": "Evidence request/publication/loading demonstrated; analytical failures and incomplete comparisons retained",
+  "status": "Executed human-benchmark notebook and frozen sample ready for researcher review; scenarios not run",
   "ready_for_consolidation": true,
   "analytical_reliability_confirmed": false,
   "classification": "Synthetic engineering tests only; excluded from Olist research findings",
@@ -10,7 +10,7 @@
     "num_ctx": 16384,
     "num_predict": 3000
   },
-  "offline_tests": 44,
+  "offline_tests": 49,
   "live_docker_boundary_probes": 4,
   "live_released_feature_integration": "passed with empty raw-data view in synthesis worker",
   "known_answer_case": {
@@ -60,9 +60,9 @@
     "Wall-clock validation gaps exceed provider-reported inference time; neither is a controlled performance benchmark.",
     "Current request trials are guided isolated phases. They do not establish full revised A-D workflow performance, spontaneous evidence seeking or Olist analytical reliability."
   ],
-  "next_step": "Researcher review of interface, actual failures and limits before any sample or benchmark work.",
-  "subsample_created": false,
-  "benchmark_created": false,
+  "next_step": "Researcher review before A-D scenario execution; frozen sample and benchmark are ready.",
+  "subsample_created": true,
+  "benchmark_created": true,
   "olist_research_runs_started": false,
   "execution_sources_match_final_trial": false,
   "historical_backup_saved_outside_repo": true,
@@ -263,5 +263,79 @@
       "seal_entries_checked": 6631,
       "status": "verified"
     }
+  },
+  "sample_reference_checkpoint": {
+    "preparation": "prep-59616ff6e2147d0b6b534e111d27ca4a",
+    "selected_orders": 4972,
+    "source_orders": 99441,
+    "review_records": 4961,
+    "item_records": 5723,
+    "payment_records": 5162,
+    "geolocation_records": 480897,
+    "sample_manifest": "sample/manifest.json",
+    "selection": "sample/order_ids.csv",
+    "selection_algorithm": "olist-order-sample-v1",
+    "seed": 42,
+    "outcome_blind_selection": true,
+    "raw_originals_unchanged": true,
+    "reference": "benchmark/results/reference-accc5624208f",
+    "verification": {
+      "utc": "2026-12-06T13:23:02.837294+00:00",
+      "checks": 892,
+      "failed": 0,
+      "status": "passed",
+      "analysis_manifest_sha256": "9f04b4b7f99ede99535d22c6dffd0c55b483ddeda9c246e376b73e4e41c1a2fc",
+      "verification_script_sha256": "ed79a4bc1b41b5092b200d5d173fce4de37ad72ffa8638b3c5aa3459372d1863",
+      "verification_csv_sha256": "4f6d42813a2c7fe33767c87a2dbc2c6b9515a6d8dcfbfa92c72f60f55b45f706",
+      "analysis_planned_verifier_sha256": "ed79a4bc1b41b5092b200d5d173fce4de37ad72ffa8638b3c5aa3459372d1863",
+      "verification_scope_extended_after_analysis": false,
+      "researcher_review": "pending",
+      "method": "Separately implemented calculations against original CSVs selected by frozen IDs; no SQL feature-builder functions or expanded feature matrix reused.",
+      "limits": "Same Codex assistant authored both implementations and shared definitions. This checks specified numerical outputs and bootstrap computation, not causal identification, completeness of hypotheses or every narrative judgement."
+    },
+    "model_inference_calls": 0,
+    "scenarios_run": false,
+    "researcher_review": "pending",
+    "safeguard_revision": "evidence-actions-2-coverage",
+    "diagnostics": "Release key coverage/constants/blanks; pd.merge/DataFrame.merge row/group counts and loss on both sides; no automatic outcome imputation or result changes",
+    "offline_tests": 49,
+    "actual_sample_mount_checks": "results/development/sample-boundaries-ee6241b1549544aa82581e40095f220d/isolation.json",
+    "synthetic_missing_group_check": "results/development/protocol-v2-engineering-898132408d80471a9a7c2d561fd09a11",
+    "limits": [
+      "No A-D run validates the revised prompt yet.",
+      "Reference and checking code share Codex authorship and operational definitions.",
+      "Historical observational associations do not identify causal intervention effects.",
+      "Response-timing restriction changes the population and substantially changes the magnitude.",
+      "Benchmark omits some valid possible investigations; disagreement is not automatically error."
+    ],
+    "superseded_reference_backup": "/Users/samuel/Documents/Project Backups/before-sample-checkpoint-20261206-132920",
+    "superseded_ids": [
+      "reference-783b98c2dcf7",
+      "reference-d176dff4c624"
+    ]
+  },
+  "human_notebook_checkpoint": {
+    "notebook": "benchmark/human_benchmark.ipynb",
+    "sha256": "ab389b6273d1bb4e41b33602e6ec2fc3d5866142f165b7c48622c38bdcfbdf47",
+    "cells": 28,
+    "executed_code_cells": 16,
+    "figures": 6,
+    "numeric_crosschecks": 410,
+    "execution_status": "passed from fresh kernel; execution counts 1-16; no error outputs",
+    "researcher_review": "pending",
+    "primary_reference": "notebook",
+    "supporting_reference": "benchmark/results/reference-accc5624208f",
+    "tables": "benchmark/notebook-results/notebook-20261206T134855Z-df4d58",
+    "environment": {
+      "python": "3.14.6",
+      "pandas": "3.0.3",
+      "numpy": "2.4.6",
+      "matplotlib": "3.11.0"
+    },
+    "experiment_environment_changed": false,
+    "model_calls": 0,
+    "scenarios_run": false,
+    "source_and_execution_receipt": "results/development/human-notebook-20261206-135319",
+    "limits": "Same Codex assistant authored notebook/reference/checks. Numerical agreement does not prove causal interpretation or independent human judgement."
   }
 }

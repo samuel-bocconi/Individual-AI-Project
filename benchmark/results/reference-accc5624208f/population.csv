@@ -1,0 +1,9 @@
+measure,value
+sample_orders,4972
+valid_review_records,4961
+reviewed_orders,4933
+orders_without_review,39
+negative_review_records,740
+negative_fraction,0.14916347510582545
+responses_before_delivery_timestamp,247
+review_records_missing_delivery_timing,162

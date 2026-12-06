@@ -21,3 +21,7 @@ kaggle.json
 __pycache__/
 *.pyc
 .DS_Store
+
+# Optional notebook environment and editor-generated copies.
+.venv-notebook/
+.ipynb_checkpoints/

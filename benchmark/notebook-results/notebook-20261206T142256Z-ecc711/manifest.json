@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-06T14:22:56.682938+00:00",
+  "preparation": "prep-59616ff6e2147d0b6b534e111d27ca4a",
+  "sample_manifest_sha256": "e7900c518e0350b4a4fead2f9a24e3cdb0c8a4e7ae4f1b1c080704bdafead174",
+  "seed": 42,
+  "bootstrap_repetitions": 1000,
+  "bootstrap_unit": "order",
+  "researcher_review": "pending",
+  "implementation_assistance": "Codex",
+  "model_calls": 0,
+  "scenarios_run": false,
+  "environment": {
+    "python": "3.14.6",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.0"
+  },
+  "reference_crosscheck_run": true,
+  "crosschecks": 410,
+  "reference_directory": "benchmark/results/reference-accc5624208f",
+  "quartile_cutoffs": {
+    "price": [
+      47.97,
+      89.9,
+      150.0
+    ],
+    "freight_share": [
+      0.11769104232092119,
+      0.18325606763021543,
+      0.27454545454545454
+    ]
+  },
+  "outputs_sha256": {
+    "data-quality.csv": "d8bca59a92ee1febacfe4b875121c93cd7f18d23007d5ab79cbc3ca8dcad02fa",
+    "data-overview.csv": "fa29e4c3222627c36c9ad8cdfd9be17284e0fc0b775a5df889b9c913b4a33324",
+    "join-audit.csv": "19c398f4df5ffceee97174f2b65ae5fd1a242c8f721ab69b6b143441f0f35758",
+    "decisions.jsonl": "31dc0394b93677fc29bd577806b80811517a89897ab92e6a85389dcce39a66a9",
+    "associations.csv": "f1c480a7a2962206d91b600ecd89ac55b04d2448300788765ce86f34a8f1669a",
+    "review-scores.csv": "513a9f6c4b0eca5d08ec91a4eb55c7cc324de0c8843e2a5f5769ca58b3861cf3",
+    "contrasts.csv": "25b8f25bf218b8df79efea42ce6472b6a94c6f0fa8c47a05cc712844df68e305",
+    "verification.csv": "b42f6b7155281d9142cff8ff655707d6af916c054bb4485aef52dfce30109c1d",
+    "complexity-delivery.csv": "54dc010b8133084a51bc980e32a4a5ae4c0963a8782648501be48c9b5fd39133"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "created_utc": "2026-12-06T13:00:41.427924+00:00",
+  "preparation": "prep-59616ff6e2147d0b6b534e111d27ca4a",
+  "specification": {
+    "algorithm": "olist-order-sample-v1",
+    "fraction": 0.05,
+    "seed": 42,
+    "source_sha256": {
+      "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "olist_geolocation_dataset.csv": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+    },
+    "policy_sha256": "5e6c0cd30e9efdc7e79ff7a47338ecb9ed6b27494e51a7547cae7538ed81e3e8",
+    "selection_sha256": "d15ec05de0354880af16abb1900f5439b066e2f209207b83bf5bbf4e994bda04"
+  },
+  "source_orders": 99441,
+  "selected_orders": 4972,
+  "actual_fraction": 0.049999497189288124,
+  "table_selection": {
+    "orders": {
+      "source_rows": 99441,
+      "sample_rows": 4972,
+      "excluded_rows": 94469,
+      "reason": "Selected order IDs; no outcome/status filter"
+    },
+    "customers": {
+      "source_rows": 99441,
+      "sample_rows": 4972,
+      "excluded_rows": 94469,
+      "reason": "Customers linked by customer_id, not all orders of the same person"
+    },
+    "order_items": {
+      "source_rows": 112650,
+      "sample_rows": 5723,
+      "excluded_rows": 106927,
+      "reason": "All items belonging to selected orders"
+    },
+    "order_reviews": {
+      "source_rows": 99224,
+      "sample_rows": 4961,
+      "excluded_rows": 94263,
+      "reason": "All linked rows; preserve repeated reviews/payments"
+    },
+    "order_payments": {
+      "source_rows": 103886,
+      "sample_rows": 5162,
+      "excluded_rows": 98724,
+      "reason": "All linked rows; preserve repeated reviews/payments"
+    },
+    "products": {
+      "source_rows": 32951,
+      "sample_rows": 3778,
+      "excluded_rows": 29173,
+      "reason": "Products used by selected items"
+    },
+    "sellers": {
+      "source_rows": 3095,
+      "sample_rows": 1210,
+      "excluded_rows": 1885,
+      "reason": "Sellers used by selected items"
+    },
+    "product_category_name_translation": {
+      "source_rows": 71,
+      "sample_rows": 65,
+      "excluded_rows": 6,
+      "reason": "Translations for retained categories; unmatched categories stay in products"
+    },
+    "geolocation": {
+      "source_rows": 1000163,
+      "sample_rows": 480897,
+      "excluded_rows": 519266,
+      "reason": "All geolocation rows for retained customer/seller postal prefixes; duplicates preserved"
+    }
+  },
+  "profile_sha256": "2740d892092acf0dbea070c4cf00b6e36f5a76d71e8557cd4beddaedd6c8f867",
+  "view_sha256": {
+    "commercial/olist_order_items_dataset.csv": "029e80140f979298995440642ff04f7a2450a2e42e5cc298bbeeecde73905b8e",
+    "commercial/olist_order_payments_dataset.csv": "3e6ce0af7075e3a82806e0b08e84f6378f134c0f5c2204f6971c23315ed59ff1",
+    "commercial/olist_products_dataset.csv": "4bd3fa9112f4568177495c5fda1f39b4ba8a4432b3f8a991dde76e47903e14be",
+    "commercial/olist_sellers_dataset.csv": "d64dd29fcb589a65cd191c116faf3a35a5d391d396c046754a94353af8482099",
+    "commercial/product_category_name_translation.csv": "3aa2734106c3bd0878f28093cdb71ed97ec8c651ee2c5aaabdcb1fa32ba505c6",
+    "customer/olist_customers_dataset.csv": "493234aff616cd4856bea8b9aab9ef102377af1fc084d094b73cbd022dbd3b66",
+    "customer/olist_order_reviews_dataset.csv": "cb470cd4dab425f91f2372e8ba7dc6d05353395688d112a6680cf99879148a7b",
+    "customer/olist_orders_dataset.csv": "3759b5cfd50a037fa6f8f413093efab0449d67636992a1da77f015407972cb68",
+    "full/olist_customers_dataset.csv": "493234aff616cd4856bea8b9aab9ef102377af1fc084d094b73cbd022dbd3b66",
+    "full/olist_geolocation_dataset.csv": "7530596811f40a782c580ad02a778d4dadf47a3ab7491226b2721e8898548c96",
+    "full/olist_order_items_dataset.csv": "54cdd29721e92a17f97e39ffb2c436141d9b82d389359d33dd49e358baa3063c",
+    "full/olist_order_payments_dataset.csv": "3e6ce0af7075e3a82806e0b08e84f6378f134c0f5c2204f6971c23315ed59ff1",
+    "full/olist_order_reviews_dataset.csv": "cb470cd4dab425f91f2372e8ba7dc6d05353395688d112a6680cf99879148a7b",
+    "full/olist_orders_dataset.csv": "5fbc402cb2c71977cb82e2cefeebe7037f0b94b41c0b9567157b3d0b60c346c6",
+    "full/olist_products_dataset.csv": "4bd3fa9112f4568177495c5fda1f39b4ba8a4432b3f8a991dde76e47903e14be",
+    "full/olist_sellers_dataset.csv": "d64dd29fcb589a65cd191c116faf3a35a5d391d396c046754a94353af8482099",
+    "full/product_category_name_translation.csv": "3aa2734106c3bd0878f28093cdb71ed97ec8c651ee2c5aaabdcb1fa32ba505c6",
+    "logistics/olist_geolocation_dataset.csv": "7530596811f40a782c580ad02a778d4dadf47a3ab7491226b2721e8898548c96",
+    "logistics/olist_order_items_dataset.csv": "3581dad884d949d5888e5bccf4b5e0751eaa493cf843b30e043b11690de4764c",
+    "logistics/olist_orders_dataset.csv": "5fbc402cb2c71977cb82e2cefeebe7037f0b94b41c0b9567157b3d0b60c346c6"
+  },
+  "source": "Olist Brazilian E-Commerce Public Dataset; original archive validated byte-for-byte",
+  "license": "CC BY-NC-SA 4.0; original data not redistributed here",
+  "script_sha256": "d82227cdd9d9c20304811a2f59732523a8a58d74263783d24f8defac6f3515a4",
+  "rules": "Order-ID hash ranking, no review/status stratification. Linked dimensions and geolocation can exceed 5% of their original tables. No deduplication, imputation or outcome filtering."
+}

@@ -23,7 +23,7 @@
   "feature_rows": 200000,
   "python_seconds": 60,
   "operational_definitions": "Negative review means review_score <= 2. Use a review record as the outcome observation; preserve multiple reviews and state their weighting. Calendar-date late delivery means the actual customer delivery date is after the estimated delivery date. Missing timestamps are unknown, not automatically late or on time. Other definitions may be sensitivity checks, explicitly labelled. These definitions are shared across all conditions and the researcher benchmark.",
-  "interface_revision": "evidence-actions-1",
+  "interface_revision": "evidence-actions-2-coverage",
   "requests_per_phase": 2,
   "requests_per_condition": 6,
   "evidence_reply_calls": 3
