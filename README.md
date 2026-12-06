@@ -1,56 +1,75 @@
 # The Blind Men and the Elephant
 
-Can AI analysts reconstruct a reliable business picture when each sees only part of the data? This project investigates how fragmented information, communication and AI auditing affect autonomous business analytics using Olist Brazilian e-commerce data.
+Can AI analysts reconstruct a reliable business explanation when each sees only part of the evidence?
 
-The business question is: **what factors are associated with negative customer reviews, and what should Olist management prioritise investigating or improving?** The researcher originated the question and oversees design and verification. Codex is an implementation/checking tool; experimental agents run separately on local Qwen3 8B through Ollama.
+This project investigates factors associated with negative reviews in the Olist Brazilian e-commerce dataset. It compares restricted analysts working through a Supervisor, peer collaboration, collaboration with auditing, and one full-information analyst. Codex was used for implementation and documentation. Experimental agents ran separately through local Ollama using Qwen3 8B.
 
-## Experiment
+## Start here
 
-| Condition | Information and communication |
+| Submission | Contents |
 |---|---|
-| A | Three restricted analysts submit findings to a Supervisor; clarification is routed through it. |
-| B | Three restricted analysts exchange evidence, challenge findings and draft/review a shared conclusion. |
-| C | B's process plus an Auditor, correction opportunity and separate final synthesis. |
-| D | One analyst receives all relevant tables, without collaboration or audit. |
+| [Analysis — PDF](reports/analysis.pdf) | Question, design, benchmark findings, scenario results and experimental conclusions |
+| [Verification — PDF](reports/verification.pdf) | Analytical and engineering errors, detection methods, correction ownership and unresolved outcomes |
+| [Reflection — PDF](reports/reflection.pdf) | Lessons about research design, engineering, oversight, feasibility and future practice |
+| [Executed benchmark notebook](benchmark/human_benchmark.ipynb) | Readable Python analysis with six figures and saved outputs |
 
-Analysts share a core prompt, model and tools. They choose their features, hypotheses, cleaning and methods within an explicit Explore → Clean → Engineer → Analyse → Communicate/Synthesise → Verify → Revise → Report workflow. Docker enforces initial data boundaries. Later information exchange uses controlled, order-linked feature releases. Conclusions are observational; agreement or successful code execution is not proof of correctness.
+Editable report sources are available as [Analysis](reports/analysis.md), [Verification](reports/verification.md) and [Reflection](reports/reflection.md). PDF hyperlinks have been removed. Supporting links are collected below.
 
-## Results and reading order
+## What was achieved
 
-The benchmark and the scenario comparison use the **same frozen 5% order sample**. Earlier full-data runs were development work. The sample contains 4,972 orders, 4,961 reviews, 5,723 items and 5,162 payments.
+The benchmark and the submitted comparison use the **same frozen 5% sample of the original dataset's orders**. We selected 4,972 of 99,441 orders without looking at outcomes and retained their linked records, including 4,961 reviews, 5,723 items and 5,162 payments. All relevant geolocation records were retained by postal prefix, so each table was not independently sampled at 5%.
 
-A and D produced reports. B's final editor, C's Auditor and C's final editor exhausted their reduced response budgets. A failed to integrate available review evidence; D's principal percentage was wrong. The submission is an exploratory paired case with incomplete outputs and unequal resources.
+The benchmark found 740/4,961 negative reviews (14.92%). Among delivered orders with usable dates, negative-review rates were 64.67% for late deliveries and 9.06% for on-time deliveries. Restricting responses to those submitted on or after delivery reduced the rates to 22.99% and 9.05%. On-time deliveries accounted for 54.9% of all negative reviews. These patterns support investigating missed delivery promises and dissatisfaction with on-time multi-item orders.
 
-1. Read the PDFs of [analysis](reports/analysis.pdf), [verification](reports/verification.pdf) and [reflection](reports/reflection.pdf). Editable Markdown versions sit alongside them.
-2. Explore the [executed benchmark notebook](benchmark/human_benchmark.ipynb).
-3. Inspect the [scenario comparison and original outputs](reports/sample-comparison.md).
-4. Review [technical mistakes](mistakes.md), [source-data checks](reports/sample-checks.json) and [resource totals](reports/sample-resources.csv).
-5. Use [reproduction instructions](docs/reproduce.md) to inspect the sealed evidence or run the software.
+| Scenario | Design | Observed sample outcome |
+|---|---|---|
+| 'A' | Three restricted analysts and a Supervisor | Report submitted, but available review evidence was not integrated |
+| 'B' | Direct collaboration | Evidence transfer succeeded, but the final editor failed |
+| 'C' | Collaboration, auditing and revision | Auditor and final editor failed, and revisions introduced a denominator error |
+| 'D' | One full-information analyst | Report submitted, but its principal delivery percentage used duplicated item rows |
 
-The notebook has 25 cells and six figures. Forty-nine offline tests, 892 supporting benchmark/sample checks and 410 notebook comparisons passed. These checks do not certify agent conclusions. Codex assisted implementation, checking and drafting; researcher review of the submission is pending.
+The submitted block was shortened under deadline pressure. Scenarios 'A'–'C' reused identical saved initial investigations, and 'C' audited the exact dossier from 'B'. Later output budgets were reduced and contributed to truncated responses. The comparison is one exploratory paired case with unequal resources and incomplete outputs. It cannot establish a general ranking or the effect of a functioning audit. Earlier full-dataset runs used a different procedure and are development history.
 
-## Repository map
+## Evidence and supporting links
 
-| Location | Responsibility |
+| Material | Purpose |
 |---|---|
-| src/experiment.py | Main execution entry point and condition orchestration |
-| src/runtime.py, protocol.py, evidence.py | Local model/Python execution, authorised communication and evidence validation |
-| src/prepare_olist.py, isolation.py | Verified data preparation and worker boundaries |
-| src/archive.py | Compressed evidence export and hash/seal verification |
-| config/ and prompts/ | Research inputs, limits, table permissions and role instructions |
-| tests/ | Offline regressions and explicitly invoked synthetic/live-model checks, including guided sharing usability |
-| artifacts/ | Readable validation summary, tests and two compressed evidence bundles |
-| sample/ | Frozen order IDs, source fingerprints and exact extraction rules |
-| benchmark/ | Executed human-readable notebook, its saved tables, and supporting original-data reference/checking code |
-| reports/ | Final report draft, comparison, original scenario outputs and verification |
-| data/raw/ and data/derived/ | Untouched originals and generated views; local, excluded from Git |
-| results/ | Expanded run records; local, excluded from Git |
+| [Benchmark guide](benchmark/README.md) | Definitions, methods, notebook environment and output tables |
+| [Current notebook tables and provenance](benchmark/notebook-results/notebook-20261206T142256Z-ecc711/manifest.json) | Saved inputs, versions, seed and output fingerprints |
+| [Scenario comparison](reports/sample-comparison.md) | Detailed interpretation and limitations |
+| [Original 'A'](reports/scenario-A.md), [Original 'B'](reports/scenario-B.md), [Original 'C'](reports/scenario-C.md), [Original 'D'](reports/scenario-D.md) | Unedited agent outputs, including missing-report notices |
+| [Pre-audit dossier for 'C'](reports/scenario-C-pre-audit.md) | Exact preliminary material inherited from 'B' |
+| [Earlier full-dataset reports and metadata](reports/historical-full-data.json) | Selected historical evidence cited in Analysis |
+| [Technical mistake register](mistakes.md) | Errors and fixes across development and research runs |
+| [Original-data recount code](reports/check_sample.py) and [results](reports/sample-checks.json) | Independently recalculate specified counts from original sampled records |
+| [Submitted claim and citation register](reports/scenario-claims.csv) | Claims and literal checks against cited stdout |
+| [Resource totals](reports/sample-resources.csv) | Shared initial work and incremental scenario calls, tokens and tool usage |
+| [Benchmark claim register](benchmark/results/reference-accc5624208f/claim-register.csv) and [verification](benchmark/results/reference-accc5624208f/verification.json) | Supporting original-data calculations |
+| [Frozen order IDs](sample/order_ids.csv) and [sample manifest](sample/manifest.json) | Exact input selection for reproduction or an alternative analysis |
+| [Scenario execution archive](artifacts/scenario-evidence.zip) | Actual prompts, model responses, code, tool outputs, communications and seals |
+| [Engineering evidence archive](artifacts/validation-evidence.zip) | Historical development and synthetic tests, excluded from business findings |
+| [Historical validation summary](artifacts/validation-summary.json) and [test record](artifacts/tests.txt) | Scope and outcomes of prior checks |
 
-Detailed logs are **preserved in the evidence ZIP**, not spread across thousands of Git files. Benchmark and scenario reports are directly readable in their folders. A compressed bundle is a packaging choice, not a substitute for verification.
+Forty-nine offline tests passed. The supporting benchmark passed 892 numerical/sample checks and the notebook passed 410 comparisons. Actual sample access probes passed for all four views. These results validate specified mechanisms and calculations. They do not certify every agent conclusion. The notebook and supporting reference were prepared with the same development assistant, limiting independence.
 
-## Setup and execution
+## Roles and controls
 
-Use Python 3.14.6 (the recorded controller environment), Git, Docker and Ollama. On a POSIX host:
+| Label | Access or responsibility |
+|---|---|
+| Customer | Customer data analyst with customers, reviews and an order/customer bridge |
+| Logistics | Logistics data analyst with orders, delivery dates and fulfilment information |
+| Commercial | Commercial data analyst with items, products, sellers, prices, freight and payments |
+| Supervisor | Requests clarification and synthesises submitted evidence |
+| Auditor | Checks released evidence and calculations and requests corrections |
+| Full | Analyst with all relevant tables in the selected preparation |
+
+Analysts share a core prompt, model and tool capabilities. They choose their methods within the exploration, cleaning, feature engineering, analysis, communication, verification, revision and reporting workflow. Docker restricts raw-data access, disables worker networking and exposes authorised evidence read-only. Requests and published tables follow controller-enforced routes.
+
+System logs record observable actions separately from agent-authored decisions. Initial submissions and pre-audit conclusions are frozen, corrections are appended, and new runs receive new directories. Numerical claims require checking against code and actual outputs.
+
+## Setup
+
+The tested controller uses Python 3.14.6 with no third-party packages. Experimental execution also requires Docker and Ollama. From the repository root on a POSIX host:
 
 ```sh
 python3.14 -m venv --without-pip .venv
@@ -59,43 +78,45 @@ ollama pull qwen3:8b
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-Start Docker and Ollama before live checks. The model tag can change; compare recorded model/image digests when repeating a run. Native macOS/Linux are the tested/intended controller interfaces; Windows requires an appropriate POSIX environment. The local model and worker depend on available memory. Model inference needs no provider API key, but consumes local compute.
+Obtain the nine CSVs and matching original ZIP from the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Place them in data/raw/ and name the archive olist.zip. The dataset is licensed CC BY-NC-SA 4.0. Original files are excluded from Git and remain untouched. Selected Olist fields occur in derived evidence and retain dataset attribution.
 
-Obtain the nine CSVs and their matching original ZIP from the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), and place them in data/raw/ with the archive named olist.zip. Original files are never modified. The dataset is published under CC BY-NC-SA 4.0; original raw CSVs are excluded from Git. Derived outputs and the compressed benchmark feature trace contain selected Olist fields and retain dataset attribution/licence in the manifests.
+Start Docker and Ollama, then prepare and verify the frozen sample:
 
 ```sh
 .venv/bin/python -B src/sample_olist.py
 .venv/bin/python -B src/experiment.py --preparation prep-59616ff6e2147d0b6b534e111d27ca4a --preflight
 ```
 
-sample/manifest.json records the frozen preparation ID. The sampler regenerates missing local views from the original CSVs, or verifies an existing exact preparation; it never redraws the sample because outcomes look inconvenient. src/prepare_olist.py remains the full-data preparation utility. Preflight checks hashes and runtime metadata without inference. config/experiment.json deliberately has no default preparation: inputs must be selected explicitly. After the research block is approved, run all conditions or one separately:
+To inspect the benchmark, open the saved notebook. To execute it, follow [its environment instructions](benchmark/README.md). To inspect or repeat the submitted shortened case, follow [reproduction instructions](docs/reproduce.md). That case uses src/paired_sample.py and requires its archived parent investigations.
+
+The standard workflow can start a new four-condition study:
 
 ```sh
-.venv/bin/python -B src/experiment.py --preparation PREP-ID
-.venv/bin/python -B src/experiment.py --preparation PREP-ID --condition C
+.venv/bin/python -B src/experiment.py --preparation prep-59616ff6e2147d0b6b534e111d27ca4a
 ```
 
-Each execution gets a fresh directory, contexts, source snapshots, actual model/tool records and usage totals. New outputs require independent checking; the runner does not manufacture verified conclusions. The professor can use the same sample with a different method: sample/order_ids.csv and sample/manifest.json define its exact inputs. The benchmark code/results are separate and are never supplied to agents.
+It creates new results under the fuller schedule and differs from the submitted shortened case. Local inference may take hours. Runtime/model digests are recorded because tags and outputs can change. Fresh-machine end-to-end reproduction remains untested.
 
-## Engineering and audit checks
-
-Offline tests do not invoke a model. The commands below explicitly exercise the local services:
+Both evidence bundles can be verified without model inference:
 
 ```sh
-# Actual Docker boundaries and feature integration; synthetic data, zero model calls.
-.venv/bin/python -B tests/check_isolation.py
-# Actual local-model synthetic numerical and missing-outcome trials.
-.venv/bin/python -B tests/validate.py
-# Guided local-model evidence request/publication/loading trials.
-.venv/bin/python -B tests/validate_sharing.py
-# Actual local-model synthetic communication/audit trial.
-.venv/bin/python -B tests/validate.py --flow
-```
-
-All synthetic outputs are excluded from Olist findings. See artifacts/validation-summary.json and artifacts/tests.txt for the completed checkpoint. Verify the bundled record with:
-
-```sh
+.venv/bin/python -B src/archive.py verify artifacts/scenario-evidence.zip
 .venv/bin/python -B src/archive.py verify artifacts/validation-evidence.zip
 ```
 
-An AI Auditor is fallible. Verification compares claims with original data, executed outputs and separately checked calculations. The final submission will separate scenario analysis, technical errors/corrections and personal reflection. One run per condition cannot establish a general architecture ranking.
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| reports/ | Submission PDFs, editable sources, original outputs and comparison checks |
+| benchmark/ | Executed notebook, current tables and supporting calculation/verification code |
+| src/ | Data preparation, restricted execution, evidence routing, runners and archive verification |
+| config/ and prompts/ | Question, budgets, data permissions and shared/role instructions |
+| sample/ | Frozen selection and source fingerprints |
+| tests/ | Offline regressions and explicitly invoked live engineering checks |
+| worker/ | Pinned Docker worker environment |
+| artifacts/ | Compressed execution evidence and historical validation records |
+| docs/ | Method, reproduction instructions and concise development history |
+| data/ and results/ | Local original data, prepared views and expanded runs, excluded from Git |
+
+[Research design](plan.md) · [Method](docs/method.md) · [Development history](docs/development.md) · [Development instructions](AGENTS.md)

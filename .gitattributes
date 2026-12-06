@@ -1,0 +1,2 @@
+# Treat rendered documents as binary artifacts.
+*.pdf binary

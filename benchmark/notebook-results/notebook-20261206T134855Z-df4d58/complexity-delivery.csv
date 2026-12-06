@@ -1,5 +1,0 @@
-delivery_group,item_group,n_reviews,negative_rate
-late,1,289,0.6470588235294118
-late,2plus,28,0.6428571428571429
-on_time,1,3981,0.07033408691283598
-on_time,2plus,500,0.252

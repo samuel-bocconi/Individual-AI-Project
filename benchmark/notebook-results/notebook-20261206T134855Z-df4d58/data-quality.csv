@@ -1,8 +1,0 @@
-check,count
-Sampled orders,4972
-Review records,4961
-Orders represented in reviews,4933
-Orders without a review,39
-Orders with several review records,28
-Orders without an actual delivery timestamp,162
-Invalid/blank review scores,0
