@@ -25,3 +25,6 @@ __pycache__/
 # Optional notebook environment and editor-generated copies.
 .venv-notebook/
 .ipynb_checkpoints/
+
+# Frozen scenario evidence for the submitted comparison.
+!artifacts/scenario-evidence.zip

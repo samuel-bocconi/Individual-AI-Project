@@ -1,0 +1,43 @@
+{
+  "review_groups": {
+    "all": {
+      "negative": 740,
+      "reviews": 4961
+    },
+    "on_time": {
+      "negative": 406,
+      "reviews": 4481
+    },
+    "answered_after_or_at_delivery/on_time": {
+      "negative": 404,
+      "reviews": 4465
+    },
+    "on_time/single_item": {
+      "negative": 280,
+      "reviews": 3981
+    },
+    "late": {
+      "negative": 205,
+      "reviews": 317
+    },
+    "answered_after_or_at_delivery/late": {
+      "negative": 20,
+      "reviews": 87
+    },
+    "on_time/multiple_items": {
+      "negative": 126,
+      "reviews": 500
+    }
+  },
+  "timestamp_counts": {
+    "late_by_full_timestamp": 214,
+    "same_promised_calendar_date": 9,
+    "after_item_expansion": 249
+  },
+  "complete_review_rows": 483,
+  "comments_present": 2070,
+  "english_keyword_matches": 12,
+  "item_rows": 5723,
+  "item_orders": 4929,
+  "item_payment_left_join_rows": 5945
+}
