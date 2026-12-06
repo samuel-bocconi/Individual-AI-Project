@@ -1,5 +1,5 @@
 {
-  "status": "engineering mechanics demonstrated; analytical accuracy/integration failures retained",
+  "status": "Evidence request/publication/loading demonstrated; analytical failures and incomplete comparisons retained",
   "ready_for_consolidation": true,
   "analytical_reliability_confirmed": false,
   "classification": "Synthetic engineering tests only; excluded from Olist research findings",
@@ -10,7 +10,7 @@
     "num_ctx": 16384,
     "num_predict": 3000
   },
-  "offline_tests": 35,
+  "offline_tests": 44,
   "live_docker_boundary_probes": 4,
   "live_released_feature_integration": "passed with empty raw-data view in synthesis worker",
   "known_answer_case": {
@@ -57,14 +57,211 @@
     "The real model did not use feature-file releases in this trial; the transport mechanism was demonstrated separately.",
     "Earlier failed/superseded engineering attempts are retained and are not scored as research runs.",
     "Engineering protocol files record base config; individual phase manifests record effective case overrides.",
-    "Wall-clock validation gaps exceed provider-reported inference time; neither is a controlled performance benchmark."
+    "Wall-clock validation gaps exceed provider-reported inference time; neither is a controlled performance benchmark.",
+    "Current request trials are guided isolated phases. They do not establish full revised A-D workflow performance, spontaneous evidence seeking or Olist analytical reliability."
   ],
-  "next_step": "Researcher review before sample, benchmark or Olist scenario execution.",
+  "next_step": "Researcher review of interface, actual failures and limits before any sample or benchmark work.",
   "subsample_created": false,
   "benchmark_created": false,
   "olist_research_runs_started": false,
-  "execution_sources_match_final_trial": true,
+  "execution_sources_match_final_trial": false,
   "historical_backup_saved_outside_repo": true,
   "original_data_unchanged": true,
-  "checkpoint_completed_utc": "2026-12-06"
+  "checkpoint_completed_utc": "2026-12-06",
+  "previous_checkpoint_offline_tests": 35,
+  "execution_source_note": "Historical and intermediate trials retain their actual source snapshots. Current interface evidence below supersedes the earlier interface, without rescoring old trials.",
+  "evidence_interface": {
+    "revision": "evidence-actions-1",
+    "classification": "Guided synthetic engineering usability tests. These are isolated communication phases, NOT completed A/B/C research scenarios or spontaneous competence tests.",
+    "actions": [
+      "request_evidence(target, request)",
+      "publish_table: code assigns DataFrame to result",
+      "load_table(delivered_id)"
+    ],
+    "limits": {
+      "requests_per_phase": 2,
+      "requests_per_condition": 6,
+      "reply_calls_per_request": 3,
+      "discussion_calls": 5,
+      "synthesis_calls": 6
+    },
+    "model": "Same local Qwen3 8B, seed 42, temperature 0.2, non-thinking, context 16384, prediction ceiling 3000; no paid API calls.",
+    "scope": "No Olist sample, benchmark, new main A-D run or UI work.",
+    "peer_case": {
+      "evidence": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/B",
+      "result": "Request, actual producer publication, delivery and recipient calculation demonstrated.",
+      "table_rows": 8,
+      "actual_mean_return_minutes": 18.0,
+      "actual_mean_other_minutes": 10.0,
+      "independently_checked": true,
+      "caveats": [
+        "Some scripts printed nothing.",
+        "Join/filter counts were not fully documented.",
+        "No successful verification-stage action was recorded.",
+        "Recipient used the permitted delivered CSV path rather than load_table."
+      ]
+    },
+    "supervisor_case": {
+      "evidence": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/A",
+      "result": "Requested two producers; loaded both using load_table after an initial relative-path error.",
+      "raw_data_access": "Empty data mount",
+      "customer_release_rows": 3,
+      "logistics_release_rows": 8,
+      "actual_mean_return_minutes": 18.0,
+      "other_mean": "NaN: no negative outcomes in released subset.",
+      "analytical_verdict": "Incomplete comparison. A potential association is unsupported by this delivered comparison; the original fixture contains non-return outcomes that were not released.",
+      "structured_correction_note": "The next script corrected loading, but its corrections array remained empty; actual failure, stated decisions, code and outcomes remain recorded."
+    },
+    "aligned_missing_case": {
+      "evidence": "results/development/sharing-validation-9945d104f58e4fcb9f4a8907adb52ceb/C",
+      "scope": "Satisfaction-only question; return flag explicitly not a substitute. See actual final response and review.",
+      "outcomes": [
+        {
+          "condition": "C",
+          "outcome": {
+            "status": "report",
+            "questions": [],
+            "run": "/Users/samuel/Documents/GitHub/Individual-AI-Project/results/development/sharing-validation-9945d104f58e4fcb9f4a8907adb52ceb/C/logistics.usability"
+          }
+        }
+      ],
+      "resource_usage": {
+        "C": {
+          "model_calls": 6,
+          "input_tokens": 16668,
+          "output_tokens": 1918,
+          "model_seconds": 137.303006873,
+          "python_calls": 1,
+          "python_nonzero_or_limited": 0,
+          "reports": 1,
+          "unresolved": 0,
+          "feature_rejections": 0,
+          "phase_failures": 0
+        }
+      },
+      "result": "Correctly reported absent satisfaction. After a redundant clarification, producer supplied the real return flag with a caveat; recipient explicitly refused to substitute it for satisfaction. No satisfaction values or association were invented.",
+      "independent_review": "results/development/sharing-validation-9945d104f58e4fcb9f4a8907adb52ceb/review-713404ca/independent-reference.json"
+    },
+    "independent_reference": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/review-61864bbc/independent-reference.json",
+    "reference_method": "Independent csv.DictReader keyed grouping on the actual frozen source CSVs, not agent code: eight orders, three returns, means 18 and 10; no satisfaction column.",
+    "mechanical_checks": {
+      "offline_tests": 44,
+      "docker_boundary_roles": 4,
+      "load_table_valid_and_unknown_id": "passed",
+      "fixed_snapshot_replay_after_later_delivery": "passed",
+      "live_evidence": "results/development/protocol-v2-engineering-e400b1453f3549dea2cca097fe0928b4"
+    },
+    "positive_trial_resource_usage": {
+      "A": {
+        "model_calls": 7,
+        "input_tokens": 27895,
+        "output_tokens": 2784,
+        "model_seconds": 233.61271458500002,
+        "python_calls": 4,
+        "python_nonzero_or_limited": 1,
+        "reports": 1,
+        "unresolved": 0,
+        "feature_rejections": 0,
+        "phase_failures": 0
+      },
+      "B": {
+        "model_calls": 6,
+        "input_tokens": 20974,
+        "output_tokens": 2464,
+        "model_seconds": 182.57784999799998,
+        "python_calls": 4,
+        "python_nonzero_or_limited": 0,
+        "reports": 1,
+        "unresolved": 0,
+        "feature_rejections": 0,
+        "phase_failures": 0
+      },
+      "C": {
+        "model_calls": 6,
+        "input_tokens": 15655,
+        "output_tokens": 1772,
+        "model_seconds": 135.272006042,
+        "python_calls": 1,
+        "python_nonzero_or_limited": 0,
+        "reports": 1,
+        "unresolved": 0,
+        "feature_rejections": 0,
+        "phase_failures": 0
+      }
+    },
+    "source_checks": {
+      "changed_functions_since_positive_snapshot": [
+        "team_report",
+        "condition_run"
+      ],
+      "positive_phase_and_helpers_unchanged": true,
+      "current_runtime_matches_aligned_missing_snapshot": true,
+      "cohort_barrier_changes_verified_offline": true
+    },
+    "preserved_attempts": [
+      {
+        "run": "sharing-validation-d3ae77d5b98e483e9873ca2759c6cae2",
+        "outcome": "Producer attempted unavailable duration analysis; deliberately interrupted and sealed."
+      },
+      {
+        "run": "sharing-validation-f815b12c58fc41f5a4bc792d6e852b4a",
+        "outcome": "Peer comparison succeeded; empty-report declines rejected; test harness exclusive-write failure preserved."
+      },
+      {
+        "run": "sharing-validation-56a1f0e5371a42059acc5fb6406a5584",
+        "outcome": "False absent-column claims propagated; no successful evidence integration."
+      },
+      {
+        "run": "sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de",
+        "outcome": "Current compact reply: peer success; Supervisor integration incomplete. Negative probe mixed outcomes and is not the final aligned test."
+      },
+      {
+        "run": "sharing-validation-9945d104f58e4fcb9f4a8907adb52ceb",
+        "outcome": "Fresh aligned negative probe; actual logs retained."
+      }
+    ],
+    "claim_checks": [
+      {
+        "claim": "Peer mean return duration = 18 minutes",
+        "evidence": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/B/logistics.usability/step-04.stdout",
+        "reference": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/review-61864bbc/independent-reference.json",
+        "status": "verified against original fixture"
+      },
+      {
+        "claim": "Peer mean other duration = 10 minutes",
+        "evidence": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/B/logistics.usability/step-04.stdout",
+        "reference": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/review-61864bbc/independent-reference.json",
+        "status": "verified against original fixture"
+      },
+      {
+        "claim": "Supervisor return mean = 18 minutes",
+        "evidence": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/A/supervisor.usability/step-04.stdout",
+        "reference": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/review-61864bbc/independent-reference.json",
+        "status": "verified for three released positive orders"
+      },
+      {
+        "claim": "Supervisor potential association / collect missing comparison data",
+        "evidence": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/A/supervisor.usability/report.md",
+        "reference": "results/development/sharing-validation-46b6bb75c8524d62a5d5f5d5299ee3de/review-61864bbc/independent-reference.json",
+        "status": "unsupported comparison; missing group resulted from the producer filter, not absence from original fixture"
+      },
+      {
+        "claim": "Intermediate producer said return_required absent",
+        "evidence": "results/development/sharing-validation-56a1f0e5371a42059acc5fb6406a5584/B/customer.evidence_reply_0001/request-declined.json",
+        "reference": "results/development/sharing-validation-56a1f0e5371a42059acc5fb6406a5584/fixtures/customer/orders.csv",
+        "status": "contradicted by source header/records and actual controller index"
+      },
+      {
+        "claim": "Recorded satisfaction is unavailable; return flag is not a satisfaction measure",
+        "evidence": "results/development/sharing-validation-9945d104f58e4fcb9f4a8907adb52ceb/C/logistics.usability/report.md",
+        "reference": "results/development/sharing-validation-9945d104f58e4fcb9f4a8907adb52ceb/review-713404ca/independent-reference.json",
+        "status": "verified against actual frozen headers; no invented satisfaction values"
+      }
+    ],
+    "archive_verification": {
+      "files": 3567,
+      "seal_entries_checked": 6631,
+      "status": "verified"
+    }
+  }
 }

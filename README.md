@@ -17,7 +17,9 @@ Analysts share a core prompt, model and tools. They choose their features, hypot
 
 ## Status and reading order
 
-The maintained implementation has completed engineering validation, with explicit analytical failures. Thirty-five offline tests and four actual Docker boundary checks pass. A real-model C trial completed all 21 report phases. The known-answer numerical test failed, and the multi-agent trial failed to integrate available information; do not treat the model as a verified analyst. No new Olist subsample, researcher benchmark or main A-D block has been run. Read [the validation summary](artifacts/validation-summary.json), [the method](docs/method.md), [the research plan](plan.md), and [confirmed technical mistakes](mistakes.md). The [development record](docs/development.md) explains the earlier approach and consolidation. The old implementation and reports are backed up outside this checkout, rather than maintained as a second system.
+The current evidence interface supports bounded requests, Python-generated table publication and loading by delivered table ID. Forty-four offline tests pass. Actual Docker checks cover four data boundaries, released-table integration, unknown-ID rejection and fixed-snapshot replay. Guided local-model tests demonstrate peer requesting/publication and a correct tiny descriptive comparison, Supervisor loading of two requested tables with an incomplete comparison, and correct handling of absent satisfaction. These are engineering checks, not Olist scenario results.
+
+Analytical reliability remains unconfirmed: an earlier known-answer numerical test failed, and actual trials retain false absence claims, incomplete releases and weak checking. Read [the validation summary](artifacts/validation-summary.json), [the method](docs/method.md), [the research plan](plan.md), and [technical mistakes](mistakes.md). The [development record](docs/development.md) explains earlier work and corrections. No Olist subsample, researcher benchmark or new main A-D block has started. The retired implementation/reports are backed up outside this checkout.
 
 ## Repository map
 
@@ -28,7 +30,7 @@ The maintained implementation has completed engineering validation, with explici
 | src/prepare_olist.py, isolation.py | Verified data preparation and worker boundaries |
 | src/archive.py | Compressed evidence export and hash/seal verification |
 | config/ and prompts/ | Research inputs, limits, table permissions and role instructions |
-| tests/ | Offline regressions and explicitly invoked synthetic/live-model checks |
+| tests/ | Offline regressions and explicitly invoked synthetic/live-model checks, including guided sharing usability |
 | artifacts/ | Readable validation summary, tests and one compressed audit bundle |
 | benchmark/ | Reserved for the approved researcher/Codex analysis and its outputs |
 | reports/ | Reserved for analysis, technical verification and personal reflection |
@@ -75,11 +77,13 @@ Offline tests do not invoke a model. The commands below explicitly exercise the 
 .venv/bin/python -B tests/check_isolation.py
 # Actual local-model synthetic numerical and missing-outcome trials.
 .venv/bin/python -B tests/validate.py
+# Guided local-model evidence request/publication/loading trials.
+.venv/bin/python -B tests/validate_sharing.py
 # Actual local-model synthetic communication/audit trial.
 .venv/bin/python -B tests/validate.py --flow
 ```
 
-All synthetic outputs are excluded from Olist findings. See artifacts/validation-summary.json and artifacts/tests.txt for the completed checkpoint at this checkpoint. Verify the bundled record with:
+All synthetic outputs are excluded from Olist findings. See artifacts/validation-summary.json and artifacts/tests.txt for the completed checkpoint. Verify the bundled record with:
 
 ```sh
 .venv/bin/python -B src/archive.py verify artifacts/validation-evidence.zip

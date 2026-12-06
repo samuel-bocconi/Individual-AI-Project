@@ -51,6 +51,7 @@ def packet(sources, destination, budget):
                 chunks.append(f"SUBMISSION {name}:\n{text[:2400]}")
                 shutil.copyfile(source/report, destination/(name+"--"+report))
         for script in sorted(source.glob("step-*.py")):
+            if not script.stem[5:].isdigit(): continue
             output = script.with_suffix(".stdout")
             if not output.exists():
                 continue
@@ -139,3 +140,39 @@ def smoke(cfg,study):
         if result["exit"] or result["stop"]:
             raise RuntimeError(f"Isolation probe failed: {role}")
     core.save(study/"isolation.json",rows)
+
+# Functions appended to existing protocol/evidence modules by the installation script.
+
+def request_targets(condition, role, label, frozen, publication_only=False):
+    """The model cannot widen its route or request before the initial freeze."""
+    if not frozen or label=='independent' or publication_only:
+        return []
+    if condition=='A' and role=='supervisor':
+        return list(ROLES)
+    if condition in ('B','C') and role in ROLES:
+        return [r for r in ROLES if r!=role]
+    return []
+
+
+def response_sources(sources, study, condition, producer):
+    """Use only already-authorised, closed submissions owned by the producer."""
+    selected=[]
+    boundary=(study/condition).resolve()
+    for source in sources:
+        if source.resolve().parent!=boundary or source.is_symlink():
+            raise ValueError('Evidence source crosses condition or uses a link')
+        if source.name.split('.')[0]==producer and (source/'seal.json').exists():
+            selected.append(source)
+    return selected
+
+
+def evidence_replies(study, condition):
+    return sorted(p for p in (study/condition).glob('*.evidence_reply_*')
+                  if p.is_dir() and not p.is_symlink() and (p/'seal.json').exists())
+
+
+def request_count(study, condition):
+    path=study/'evidence-requests.jsonl'
+    if not path.exists(): return 0
+    return sum(1 for line in path.read_text().splitlines()
+               if (e:=json.loads(line)).get('kind')=='evidence_requested' and e['condition']==condition)

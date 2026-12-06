@@ -38,6 +38,10 @@ def validate_config(cfg):
         raise ValueError('Invalid evidence excerpt limit')
     if not 1024 <= cfg['feature_bytes'] <= 33554432 or not 1 <= cfg['feature_rows'] <= 200000:
         raise ValueError('Invalid feature release limits')
+    for key,default,upper in [('requests_per_phase',2,3),('requests_per_condition',6,12),('evidence_reply_calls',3,6)]:
+        value=cfg.get(key,default)
+        if type(value) is not int or not 1<=value<=upper:
+            raise ValueError('Invalid evidence-request budget: '+key)
     if not isinstance(cfg.get('operational_definitions'), str) or not cfg['operational_definitions'].strip():
         raise ValueError('Record the common operational definitions')
 
@@ -56,7 +60,7 @@ def packet(sources, destination, budget):
                 raise ValueError('Duplicate evidence feature name')
             seen.add(name)
             shutil.copyfile(path, destination / name)
-            features.append({**meta, 'file': name, 'origin_phase': source.name})
+            features.append({**meta, 'file': name, 'origin_phase': source.name, 'table_id': f'table_{len(features)+1:03d}'})
     # Original step status and diagnostics travel with evidence, including failed attempts.
     for source in sources:
         events = source / 'events.jsonl'
@@ -95,14 +99,21 @@ def schema(actions, pairs, targets):
     result['properties']={'action':props.pop('action'),'stage':props.pop('stage'),**props}
     props=result['properties']
     props.pop('workflow_review', None)
+    props['request']={'type':'string'}
+    props['target']={'type':'string','enum':sorted(set(['',*targets]))}
     result['required']=list(props)
     result['additionalProperties']=False
     return result
 
 
-def phase(cfg, study, condition, role, label, calls, sources=(), message='', clarification=False):
+def phase(cfg, study, condition, role, label, calls, sources=(), message='', clarification=False, publication_only=False):
     run = study / condition / f'{role}.{label}'
     run.mkdir(parents=True, exist_ok=False)
+    received = run / 'received'
+    received.mkdir()
+    frozen = (study / condition / 'initial-freeze.json').exists()
+    peers = transport.request_targets(condition, role, label, frozen, publication_only)
+    requests_made = 0
     text, catalogue, features = packet(sources, run / 'incoming', cfg['packet_characters'])
     for name, meta in catalogue.items():
         shutil.copyfile(meta['script_path'], run / name)
@@ -117,13 +128,32 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
     prompt = (ROOT / 'prompts/analyst.md').read_text()
     if role in ('supervisor', 'auditor'):
         prompt += '\nROLE INSTRUCTIONS\n' + (ROOT / f'prompts/{role}.md').read_text()
-    initial = (cfg['question'] + '\nCOMMON DEFINITIONS\n' + cfg['operational_definitions'] +
+    initial = ((message if publication_only else cfg['question']) + '\nCOMMON DEFINITIONS\n' + cfg['operational_definitions'] +
                f'\nActor: {role}. Phase: {label}.\n' + message +
                '\nActual permitted /data index (CSV records, not physical lines):\n' + json.dumps(index) +
                '\nReleased features in /evidence (validation is not a correctness verdict):\n' + json.dumps(features))
     if text:
         initial += '\nDELIVERED EVIDENCE\n' + text
-    initial += '\nRead /evidence/feature-index.json for full feature filenames; inspect their actual contents with Python.'
+    initial += '\nDelivered tables can be read using load_table(table_id). Table catalogue: ' + json.dumps(features)
+    initial += '\nPermitted evidence-request targets: ' + json.dumps(peers)
+    if publication_only:
+        initial += '\nYou are answering a bounded evidence request. Use publish_table to return a DataFrame named result, or unresolved if unavailable. No nested request is permitted. You may first inspect your own data with python.'
+    if publication_only:
+        prompt = ('CURRENT TASK: You are responding to an evidence request, not conducting a new business investigation. '
+                  'Return only the evidence requested, from your own permitted data. Choose publish_table and provide complete Python '
+                  'assigning the requested order-linked pandas DataFrame to result. You can inspect/clean within that script. '
+                  'Do not calculate a relationship using variables you do not have. If the requested measure is unavailable, choose unresolved '
+                  'and explain exactly what is missing. Do not replace it with a different measure. A successful publication finishes this task.\n\n' + prompt)
+    if publication_only:
+        initial=('EVIDENCE RETURN TASK\nActor: '+role+'\n'+message+
+                 '\nYou have DIRECT read access to these actual raw CSV files under /data:\n'+json.dumps(index)+
+                 '\nCOMMON DEFINITIONS\n'+cfg['operational_definitions']+
+                 '\nRead the relevant /data file in your code and assign your order-linked DataFrame to result. '
+                 'An empty incoming evidence list does not remove your raw-file access. '
+                 'Return the requested fields you possess; if part of the request belongs to another role, explain that limit in feature_notes. '
+                 'Do not decline your own available fields because you lack peer data for the broader question.')
+        if features:
+            initial+='\nAdditional delivered tables accessible with load_table: '+json.dumps(features)
     messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': initial}]
     core.save(run / 'manifest.json', {'utc': core.utc(), 'protocol_version': 2, 'condition': condition,
         'role': role, 'phase': label, 'question': cfg['question'], 'config': cfg,
@@ -141,7 +171,11 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
         for step in range(1, calls + 1):
             last = step == calls
             requested_check = verification_pending and not last
-            actions = ['report', 'unresolved'] if last else ['python', 'report', 'unresolved']
+            actions = ['report', 'unresolved'] if last else ['python', 'publish_table', 'report', 'unresolved']
+            if peers and requests_made < cfg.get('requests_per_phase',2) and transport.request_count(study,condition)<cfg.get('requests_per_condition',6) and not last:
+                actions.append('request_evidence')
+            if publication_only:
+                actions=['publish_table','unresolved']
             if not pairs and not last:
                 actions = [a for a in actions if a != 'report']
             if role == 'auditor' and catalogue and not last:
@@ -154,20 +188,33 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
                          'A missing outcome in your view is an information gap, not missing global source data.\n'
                          'Available script/output pairs (excerpt): ' + json.dumps(sorted(pairs))[:3500] +
                          '\nComplete incoming pairs: /evidence/evidence-index.json; own step filenames are in actual tool feedback.')
+            directive += '\nDelivered table IDs (load_table): ' + json.dumps(features) + '\nPermitted request targets: ' + json.dumps(peers)
             if requested_check:
                 directive += '\nThis is the scheduled verification opportunity for your draft. Execute an independent Python check of the calculation/interpretation now, or mark it unresolved. The check method is your choice.'
-            if not verification_observed and not checked_pairs:
+            if not publication_only and not verification_observed and not checked_pairs:
                 directive += '\nNo executed verification stage is recorded. Before reporting numbers, run a Python check using stage=verify that could falsify the interpretation. An unresolved information gap needs no pointless calculation.'
-            if last:
+            if publication_only:
+                directive += '\nRespond to the evidence request now: publish_table with result, or unresolved. Inspection/cleaning can be part of your publication code. Do not solve the broader business question.'
+            elif last:
                 directive += '\nSubmit supported findings or an unresolved conclusion; no tool call remains.'
             if role == 'auditor':
                 directive += '\nReplay targets (excerpt): ' + json.dumps(list(catalogue))[:3500] + '\nComplete names are in /evidence/evidence-index.json.'
             directive += ('\nSupervisor may request at most one clarification per analyst.' if clarification
                           else '\nNo clarification route in this phase; questions must be empty.')
+            if publication_only:
+                directive=(f'Evidence-return attempts remaining: {calls-step+1}. '
+                           'Use publish_table with complete Python assigning a DataFrame to result, or unresolved with your stated reason. '
+                           'Your /data raw files remain directly accessible: '+json.dumps(index)+
+                           '\nReturn available requested evidence only; you are not solving the full business question.')
             messages.append({'role': 'user', 'content': directive})
             stem = run / f'step-{step:02d}'
+            form=schema(actions,pairs,[*catalogue,*peers])
+            if publication_only:
+                for unused in ('report','claims','questions','target','request'):
+                    form['properties'].pop(unused,None)
+                form['required']=list(form['properties'])
             body = {'model': cfg['model'], 'messages': messages, 'stream': False, 'think': cfg['think'],
-                    'options': cfg['options'], 'format': schema(actions, pairs, list(catalogue))}
+                    'options': cfg['options'], 'format': form}
             core.save(stem.with_suffix('.request.json'), body)
             core.event(run / 'events.jsonl', 'model_requested', step=step)
             response = core.api('chat', body)
@@ -185,11 +232,13 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
                 if any(not isinstance(action.get(k), str) or not action[k].strip() for k in core.FIELDS):
                     raise ValueError('Provide all decision fields')
                 tools.validate_decision(action)
-                if action['action'] == 'python' and not action.get('code', '').strip():
+                if action['action'] in ('python','publish_table') and not action.get('code', '').strip():
                     raise ValueError('Missing runnable Python')
+                if action['action']=='request_evidence' and (action.get('target') not in peers or not isinstance(action.get('request'),str) or not 1<=len(action['request'].strip())<=2000):
+                    raise ValueError('Invalid permitted evidence request')
                 if action['action'] == 'replay' and action.get('target') not in catalogue:
                     raise ValueError('Unknown replay target')
-                if action['action'] in ('report', 'unresolved'):
+                if action['action'] in ('report', 'unresolved') and not publication_only:
                     if not action.get('report', '').strip():
                         raise ValueError('Missing report')
                     tools.validate_claim_references(action.get('claims', []), pairs)
@@ -210,6 +259,45 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
                        **{k: action[k] for k in core.FIELDS})
             for correction in action['corrections']:
                 core.event(run / 'decisions.jsonl', 'stated_correction', step=step, **correction)
+            if publication_only and action['action']=='unresolved':
+                # Preserve the actual structured reason; do not fabricate an agent report.
+                core.save(run/'request-declined.json',action)
+                reason=action.get('report','').strip() or action['rationale']
+                result.update(status='unresolved',reason=reason)
+                core.event(run/'events.jsonl','evidence_unavailable',step=step,reason=reason)
+                break
+            if action['action']=='request_evidence':
+                requests_made += 1
+                number=transport.request_count(study,condition)+1
+                request_id=f'{condition}-request-{number:04d}'
+                core.event(study/'evidence-requests.jsonl','evidence_requested',condition=condition,request_id=request_id,caller=run.name,step=step,target=action['target'],request=action['request'])
+                allowed=transport.response_sources(sources,study,condition,action['target'])
+                reply,out=phase(cfg,study,condition,action['target'],f'evidence_reply_{number:04d}',cfg.get('evidence_reply_calls',3),allowed,
+                    'Evidence request '+request_id+' from '+role+': '+action['request'],publication_only=True)
+                transport.deliver(study,condition,[reply],[role],request_id)
+                excerpt,more,delivered=packet([reply],received/request_id,cfg['packet_characters'])
+                # Flatten validated artifacts under controller-assigned stable IDs.
+                publications=json.loads((reply/'outgoing-features.json').read_text())
+                for item,publication in zip(delivered,publications,strict=True):
+                    item['table_id']=f'table_{len(features)+1:03d}'
+                    item['file']=item['table_id']+'.csv'
+                    original=reply/publication['file']
+                    shutil.copyfile(original,received/item['file'])
+                    features.append(item)
+                for name,meta in more.items():
+                    if name in catalogue: raise ValueError('Duplicate evidence citation')
+                    catalogue[name]=meta
+                    shutil.copyfile(meta['script_path'],run/name)
+                    shutil.copyfile(meta['output_path'],run/meta['output'])
+                    shutil.copyfile(meta['script_path'],received/name)
+                    shutil.copyfile(meta['output_path'],received/meta['output'])
+                    pairs.add((name,meta['output']))
+                # The packet subdirectory is provenance, not a worker mount entry.
+                shutil.move(str(received/request_id),str(run/(request_id+'-delivery')))
+                core.event(run/'events.jsonl','evidence_received',step=step,request_id=request_id,producer=reply.name,status=out['status'],tables=delivered)
+                core.event(study/'evidence-requests.jsonl','evidence_delivered',condition=condition,request_id=request_id,status=out['status'],producer=reply.name,table_hashes=[m['sha256'] for m in delivered])
+                messages.append({'role':'user','content':'Evidence request result: '+out['status']+'\nStated producer reason: '+out.get('reason','')+'\n'+excerpt+'\nDelivered table IDs: '+json.dumps(delivered)+'\nAvailable citations: '+json.dumps(sorted(pairs))})
+                continue
             if action['action']=='report' and tools.quantities(action['report']) and not verification_observed and not checked_pairs and not verification_offered and calls-step>=2:
                 verification_pending = True
                 verification_offered = True
@@ -238,14 +326,23 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
             source_view = transport.permitted(cfg, origin['origin_role']) if origin else view
             if source_view is None:
                 source_view = Path(origin['origin_phase']) / 'empty-data'
-            evidence = Path(origin['origin_phase']) / 'incoming' if origin else run / 'incoming'
             code = Path(origin['script_path']).read_text() if origin else action['code']
             stem.with_suffix('.py').write_text(code)
+            if origin:
+                evidence=tools.replay_evidence(origin)
+                original=Path(origin['script_path']).with_suffix('.executed.py')
+                program=original.read_text() if original.exists() else code
+            else:
+                evidence=run/(stem.name+'-evidence')
+                hashes=tools.snapshot_evidence(run/'incoming',received,features,evidence)
+                core.save(stem.with_suffix('.evidence.json'),{'directory':evidence.name,'sha256':hashes})
+                program=tools.worker_program(code,features,action['action']=='publish_table')
+            stem.with_suffix('.executed.py').write_text(program)
             with tempfile.TemporaryDirectory(prefix='olist-export-') as scratch:
                 export = Path(scratch)
                 export.chmod(0o777)
                 name = 'olist-' + uuid4().hex
-                command = launch(docker, image, source_view, evidence, export, code, name)
+                command = launch(docker, image, source_view, evidence, export, program, name)
                 core.event(run / 'events.jsonl', 'python_requested', step=step, argv=command, replay_origin=origin)
                 executed = core.execute(command, docker, name, stem, timeout=cfg.get('python_seconds', 60))
                 release = []
@@ -282,7 +379,19 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
                         'Actual tool status (not a row count): ' + json.dumps(status) +
                         '\nstdout:\n' + stdout[:6500] + '\nstderr:\n' + stderr[-2000:] +
                         '\nAccepted feature releases: ' + json.dumps(release))
+            if release and not origin:
+                for item in release:
+                    item={**item,'table_id':f'table_{len(features)+1:03d}','origin_phase':run.name}
+                    alias=item['table_id']+'.csv'
+                    shutil.copyfile(run/item['file'],received/alias)
+                    features.append({**item,'file':alias})
+            if not stdout.strip() and executed['exit']==0:
+                feedback += '\nYour script printed no observations. A bare expression is not displayed; use print(...) before relying on its result.'
             messages.append({'role': 'user', 'content': feedback})
+            if publication_only and release:
+                result.update(status='published',tables=release)
+                core.event(run/'events.jsonl','publication_saved',step=step,tables=release)
+                break
     except BaseException as exc:
         interrupted = not isinstance(exc, Exception)
         result.update(status='interrupted' if interrupted else 'execution_failure', error=repr(exc))
@@ -303,10 +412,12 @@ def phase(cfg, study, condition, role, label, calls, sources=(), message='', cla
 
 def team_report(cfg, study, condition, sources, label):
     """One existing analyst edits; peers review. No extra Supervisor and no enforced consensus."""
+    sources=list(dict.fromkeys([*sources,*transport.evidence_replies(study,condition)]))
     editor = random.Random(cfg['seed']).choice(list(ROLES))
     transport.deliver(study, condition, sources, [editor], label + ' draft evidence')
     draft, _ = phase(cfg, study, condition, editor, label + '-draft', cfg['synthesis_calls'], sources,
                      'Draft the team conclusion. Compare explanations, supporting evidence and dissent. Do not invent agreement.')
+    sources=list(dict.fromkeys([*sources,*transport.evidence_replies(study,condition)]))
     reviews = []
     for role in ROLES:
         if role == editor:
@@ -317,7 +428,7 @@ def team_report(cfg, study, condition, sources, label):
         reviews.append(review)
     transport.deliver(study, condition, reviews, [editor], label + ' review replies')
     final, _ = phase(cfg, study, condition, editor, label + '-final', cfg['synthesis_calls'],
-                     [*sources, draft, *reviews], 'Revise the team conclusion using actual peer reviews. Preserve dissent and uncertainty.')
+                     list(dict.fromkeys([*sources, draft, *reviews, *transport.evidence_replies(study,condition)])), 'Revise the team conclusion using actual peer reviews. Preserve dissent and uncertainty.')
     return final, reviews, [draft, *reviews, final]
 
 
@@ -354,11 +465,12 @@ def condition_run(cfg, study, condition):
         'and challenge specific claims. Release useful derived features for your peers.')[0] for r in ROLES]
     transport.freeze(study, condition, exchange, 'exchange-freeze')
     transport.deliver(study, condition, exchange, ROLES, 'peer challenges and evidence')
-    positions = [phase(cfg, study, condition, r, 'position', cfg['reply_calls'], [*initial, *exchange],
+    position_sources=[*initial,*exchange,*transport.evidence_replies(study,condition)]
+    positions = [phase(cfg, study, condition, r, 'position', cfg['reply_calls'], position_sources,
         'Investigate peer challenges and issue your supported position. Use released features if relevant, '
         'check joins and denominators, and cite adopted claims by origin.')[0] for r in ROLES]
     transport.freeze(study, condition, positions, 'positions-freeze')
-    sources = [*initial, *exchange, *positions]
+    sources = list(dict.fromkeys([*initial, *exchange, *positions, *transport.evidence_replies(study,condition)]))
     final, reviews, history = team_report(cfg, study, condition, sources, 'joint')
     transport.joint(directory / 'pre-audit.md', [final, *reviews], 'Team synthesis and explicit peer positions')
     transport.freeze(study, condition, history, 'pre-audit-freeze')
@@ -366,7 +478,7 @@ def condition_run(cfg, study, condition):
     if condition == 'B':
         shutil.copyfile(directory / 'pre-audit.md', directory / 'final.md')
         return
-    audit_sources = [*sources, *history]
+    audit_sources = list(dict.fromkeys([*sources, *history, *transport.evidence_replies(study,condition)]))
     transport.deliver(study, condition, audit_sources, ['auditor'], 'frozen preliminary synthesis and supporting evidence')
     auditor, _ = phase(cfg, study, condition, 'auditor', 'audit', cfg['audit_calls'], audit_sources,
         'Check the preliminary synthesis. Replaying a script tests repeatability only. Make a distinct '

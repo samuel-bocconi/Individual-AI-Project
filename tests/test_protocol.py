@@ -91,7 +91,7 @@ class ProtocolTests(unittest.TestCase):
         (self.root / 'seal.json').write_text('{}')
         self.assertEqual({'phase/seal.json'}, set(tools.seal(self.root)))
 
-    def exercise(self, condition):
+    def exercise(self, condition, inject_reply=False):
         folder = self.root / condition; folder.mkdir()
         calls = []
         def fake(cfg, study, c, role, label, calls_limit, sources=(), message='', clarification=False):
@@ -102,6 +102,10 @@ class ProtocolTests(unittest.TestCase):
             phase = study / c / f'{role}.{label}'; phase.mkdir()
             (phase / 'report.md').write_text('Synthetic routing fixture: ' + role + '.' + label)
             (phase / 'seal.json').write_text('{}')
+            if inject_reply and role=='customer' and label in ('position','revision'):
+                number=1 if label=='position' else 2
+                reply=study/c/f'customer.evidence_reply_{number:04d}';reply.mkdir()
+                (reply/'seal.json').write_text('{}')
             calls.append((role, label, [p.name for p in sources]))
             questions = [{'to': 'customer', 'question': 'Check permitted evidence'}] if clarification else []
             return phase, {'status': 'report', 'questions': questions}
@@ -137,6 +141,15 @@ class ProtocolTests(unittest.TestCase):
     def test_d_is_one_full_information_analyst(self):
         _, calls = self.exercise('D')
         self.assertEqual([('full', 'independent', [])], calls)
+
+    def test_new_replies_broadcast_at_barriers_not_mid_round(self):
+        for condition in 'BC':
+            _,calls=self.exercise(condition,inject_reply=True)
+            for role,label,sources in calls:
+                if label=='position':self.assertNotIn('customer.evidence_reply_0001',sources)
+                if label=='joint-draft':self.assertIn('customer.evidence_reply_0001',sources)
+                if label=='revision':self.assertNotIn('customer.evidence_reply_0002',sources)
+                if label=='corrected-draft':self.assertIn('customer.evidence_reply_0002',sources)
 
     def test_feature_packet_keeps_origin_and_rejects_tampering(self):
         source = self.root / 'customer.independent'; source.mkdir()

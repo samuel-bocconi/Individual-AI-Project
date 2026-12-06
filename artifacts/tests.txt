@@ -1,6 +1,10 @@
-Consolidated offline engineering checks; no model calls.
 Command: .venv/bin/python -B -m unittest discover -s tests -v
-
+items: 3 input -> 3 per projection; role column selection only
+items: 3 input -> 3 per projection; role column selection only
+items: 3 input -> 3 per projection; role column selection only
+B customer independent report
+B customer independent report
+B customer evidence_reply_0001 unresolved
 test_original_seals_and_changed_archive_content (test_archive.ArchiveTests.test_original_seals_and_changed_archive_content) ... ok
 test_changed_role_value_rejected (test_data.PreparationTests.test_changed_role_value_rejected) ... ok
 test_foreign_file_rejected (test_data.PreparationTests.test_foreign_file_rejected) ... ok
@@ -18,13 +22,8 @@ test_list_numbers_are_not_research_quantities (test_evidence.EvidenceTests.test_
 test_qualitative_report_allowed_after_schema_inspection (test_evidence.EvidenceTests.test_qualitative_report_allowed_after_schema_inspection) ... ok
 test_rounding_and_filenames (test_evidence.EvidenceTests.test_rounding_and_filenames) ... ok
 test_wrong_unit_wrong_value_made_up_quote_and_unregistered_number (test_evidence.EvidenceTests.test_wrong_unit_wrong_value_made_up_quote_and_unregistered_number) ... ok
-test_real_controller_records_stages_release_and_mechanical_warning (test_protocol.PhaseIntegrationTests.test_real_controller_records_stages_release_and_mechanical_warning) ... items: 3 input -> 3 per projection; role column selection only
-items: 3 input -> 3 per projection; role column selection only
-items: 3 input -> 3 per projection; role column selection only
-B customer independent report
-ok
-test_unchecked_report_is_preserved_with_visible_warning (test_protocol.PhaseIntegrationTests.test_unchecked_report_is_preserved_with_visible_warning) ... B customer independent report
-ok
+test_real_controller_records_stages_release_and_mechanical_warning (test_protocol.PhaseIntegrationTests.test_real_controller_records_stages_release_and_mechanical_warning) ... ok
+test_unchecked_report_is_preserved_with_visible_warning (test_protocol.PhaseIntegrationTests.test_unchecked_report_is_preserved_with_visible_warning) ... ok
 test_a_routes_through_supervisor_and_supplied_features (test_protocol.ProtocolTests.test_a_routes_through_supervisor_and_supplied_features) ... ok
 test_b_has_peer_reviewed_synthesis_without_supervisor (test_protocol.ProtocolTests.test_b_has_peer_reviewed_synthesis_without_supervisor) ... ok
 test_c_freezes_preliminary_and_revises_after_audit (test_protocol.ProtocolTests.test_c_freezes_preliminary_and_revises_after_audit) ... ok
@@ -35,14 +34,26 @@ test_feature_symlink_and_extra_file_rejected (test_protocol.ProtocolTests.test_f
 test_full_dataset_sized_keyed_release (test_protocol.ProtocolTests.test_full_dataset_sized_keyed_release) ... ok
 test_inventory_counts_csv_records_not_lines_and_only_local_schema (test_protocol.ProtocolTests.test_inventory_counts_csv_records_not_lines_and_only_local_schema) ... ok
 test_missing_outcome_can_report_without_forced_calculations (test_protocol.ProtocolTests.test_missing_outcome_can_report_without_forced_calculations) ... ok
+test_new_replies_broadcast_at_barriers_not_mid_round (test_protocol.ProtocolTests.test_new_replies_broadcast_at_barriers_not_mid_round) ... ok
 test_process_status_is_distinct_from_measurement_and_diagnostics (test_protocol.ProtocolTests.test_process_status_is_distinct_from_measurement_and_diagnostics) ... ok
 test_report_stage_review_and_correction_structure (test_protocol.ProtocolTests.test_report_stage_review_and_correction_structure) ... ok
 test_seal_has_no_self_reference_but_includes_nested_seals (test_protocol.ProtocolTests.test_seal_has_no_self_reference_but_includes_nested_seals) ... ok
 test_a_claimed_check_requires_successful_observed_execution (test_protocol.VerificationRecordTests.test_a_claimed_check_requires_successful_observed_execution) ... ok
 test_timeout_and_output_limit (test_runtime.RuntimeTests.test_timeout_and_output_limit) ... ok
 test_worker_stderr_and_exit_preserved (test_runtime.RuntimeTests.test_worker_stderr_and_exit_preserved) ... ok
+test_form_keeps_all_fields_required_and_empty_target (test_sharing.SharingTests.test_form_keeps_all_fields_required_and_empty_target) ... ok
+test_multi_case_driver_saves_combined_outcomes_once (test_sharing.SharingTests.test_multi_case_driver_saves_combined_outcomes_once) ... ok
+test_reply_sources_do_not_leak_other_roles_or_conditions (test_sharing.SharingTests.test_reply_sources_do_not_leak_other_roles_or_conditions) ... ok
+test_request_counters_are_per_condition (test_sharing.SharingTests.test_request_counters_are_per_condition) ... ok
+test_request_permissions (test_sharing.SharingTests.test_request_permissions) ... ok
+test_snapshot_replay_preserves_prior_evidence_and_detects_changes (test_sharing.SharingTests.test_snapshot_replay_preserves_prior_evidence_and_detects_changes) ... ok
+test_unavailable_reply_preserves_actual_reason_without_invented_report (test_sharing.SharingTests.test_unavailable_reply_preserves_actual_reason_without_invented_report) ... ok
+test_wrapper_contains_no_analysis_and_unknown_id_rejected (test_sharing.SharingTests.test_wrapper_contains_no_analysis_and_unknown_id_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 0.697s
+Ran 44 tests in 0.804s
 
 OK
+
+Actual live Docker check: results/development/protocol-v2-engineering-e400b1453f3549dea2cca097fe0928b4
+Four boundaries, released-table integration, unknown-ID rejection and fixed-snapshot replay passed; zero model calls.

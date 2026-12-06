@@ -189,3 +189,57 @@ def recorded_verification(phase):
             if out.exists() and out.read_bytes().strip() and not event.get('measured_status',{}).get('diagnostics'):
                 return True
     return False
+
+
+def worker_program(code, tables, publish=False):
+    """Add transport helpers only; no feature definitions or statistical algorithm."""
+    paths={item['table_id']:'/evidence/'+item['file'] for item in tables}
+    prefix="import pandas as _tool_pd\n_tool_paths="+repr(paths)+"\n"
+    prefix+='def load_table(table_id):\n'
+    prefix+='    if table_id not in _tool_paths: raise ValueError("Unknown delivered table ID")\n'
+    prefix+='    table = _tool_pd.read_csv(_tool_paths[table_id], dtype={"order_id": str})\n'
+    prefix+='    print("TOOL_TABLE_LOADED:", table_id, "rows:", len(table))\n'
+    prefix+='    return table\n'
+    prefix+='_tool_scope={"__name__":"__main__", "load_table":load_table}\n'
+    prefix+='exec(compile('+repr(code)+', "<analyst-code>", "exec"), _tool_scope)\n'
+    if publish:
+        prefix+='if "result" not in _tool_scope or not isinstance(_tool_scope["result"], _tool_pd.DataFrame): raise ValueError("publish_table requires a pandas DataFrame named result")\n'
+        prefix+='_tool_scope["result"].to_csv("/exports/features.csv", index=False)\n'
+        prefix+='print("TOOL_PUBLICATION_ROWS:", len(_tool_scope["result"]))\n'
+        prefix+='print("TOOL_PUBLICATION_COLUMNS:", list(_tool_scope["result"].columns))\n'
+    return prefix
+
+
+def snapshot_evidence(incoming, received, tables, destination):
+    """Freeze this tool call's files; later replies cannot change replay inputs."""
+    import json,shutil
+    destination.mkdir(parents=True,exist_ok=False)
+    for folder in (incoming,received):
+        if not folder.exists():continue
+        for path in folder.iterdir():
+            if path.name=='feature-index.json':continue
+            if path.is_symlink() or not path.is_file():
+                raise ValueError('Unexpected evidence entry')
+            target=destination/path.name
+            if target.exists():raise ValueError('Evidence name collision')
+            shutil.copyfile(path,target)
+    (destination/'feature-index.json').write_text(json.dumps(tables,indent=2)+'\n')
+    return {p.name:digest(p) for p in sorted(destination.iterdir())}
+
+
+def replay_evidence(origin):
+    """Return the exact original evidence snapshot and reject altered files."""
+    import json
+    phase=Path(origin['origin_phase'])
+    script=Path(origin['script_path'])
+    record=phase/(script.stem+'.evidence.json')
+    if not record.exists():return phase/'incoming'
+    item=json.loads(record.read_text())
+    folder=phase/item['directory']
+    if not folder.resolve().is_relative_to(phase.resolve()) or folder.is_symlink():
+        raise ValueError('Replay snapshot escapes originating phase')
+    for name,value in item['sha256'].items():
+        path=folder/name
+        if path.parent!=folder or path.is_symlink() or digest(path)!=value:
+            raise ValueError('Replay evidence changed')
+    return folder

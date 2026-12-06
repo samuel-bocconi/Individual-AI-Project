@@ -60,8 +60,15 @@ def main():
         code="""import pandas as pd
 from pathlib import Path
 assert not list(Path('/data').iterdir())
-a=pd.read_csv('/evidence/customer--step-01--features.csv')
-b=pd.read_csv('/evidence/logistics--step-01--features.csv')
+assert not Path('/evidence/later.csv').exists()
+a=load_table('table_001')
+b=load_table('table_002')
+try:
+ load_table('not_delivered')
+except ValueError:
+ pass
+else:
+ raise AssertionError('Unknown table ID accepted')
 d=a.merge(b,on='order_id',validate='one_to_one')
 assert len(d)==3
 assert d.loc[d.late==1,'negative'].mean()==1
@@ -70,11 +77,25 @@ print('synthetic integration: passed; 3 orders; source CSVs unavailable to synth
 """
         stem=run/'integration';stem.with_suffix('.py').write_text(code);name='v2-integration-'+uuid4().hex
         integration_export=run/'integration-export';integration_export.mkdir();integration_export.chmod(0o777)
-        result=core.execute(experiment.launch(docker,image,empty,incoming,integration_export,code,name),docker,name,stem)
+        tables=[{'table_id':'table_001','file':'customer--step-01--features.csv'},
+                {'table_id':'table_002','file':'logistics--step-01--features.csv'}]
+        received=run/'received';received.mkdir()
+        snapshot=run/'integration-evidence'
+        hashes=tools.snapshot_evidence(incoming,received,tables,snapshot)
+        core.save(stem.with_suffix('.evidence.json'),{'directory':snapshot.name,'sha256':hashes})
+        program=tools.worker_program(code,tables)
+        stem.with_suffix('.executed.py').write_text(program)
+        result=core.execute(experiment.launch(docker,image,empty,snapshot,integration_export,program,name),docker,name,stem)
         assert result['exit']==0 and not result['stop'],stem.with_suffix('.stderr').read_text()
-        core.save(run/'checks.json',{'boundary_probes':observations,'integration':result,'model_calls':0,'status':'passed'})
+        (incoming/'later.csv').write_text('order_id,extra\no1,9\n')
+        exact=tools.replay_evidence({'origin_phase':str(run),'script_path':str(stem.with_suffix('.py'))})
+        replay_stem=run/'replay';replay_stem.with_suffix('.py').write_text(program)
+        replay_name='v2-replay-'+uuid4().hex
+        replay=core.execute(experiment.launch(docker,image,empty,exact,integration_export,program,replay_name),docker,replay_name,replay_stem)
+        assert replay['exit']==0 and not replay['stop'],replay_stem.with_suffix('.stderr').read_text()
+        core.save(run/'checks.json',{'boundary_probes':observations,'integration':result,'snapshot_replay':replay,'model_calls':0,'status':'passed'})
         print(run)
-        print('Four actual launcher boundaries and restricted feature integration passed; zero model calls')
+        print('Four actual launcher boundaries and restricted feature integration, load_table and fixed-snapshot replay passed; zero model calls')
     except BaseException as exc:
         core.event(run/'events.jsonl','engineering_failure',error=repr(exc))
         raise
