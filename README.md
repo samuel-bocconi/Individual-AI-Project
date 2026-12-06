@@ -21,7 +21,7 @@ The benchmark and the scenario comparison use the **same frozen 5% order sample*
 
 A and D produced reports. B's final editor, C's Auditor and C's final editor exhausted their reduced response budgets. A failed to integrate available review evidence; D's principal percentage was wrong. The submission is an exploratory paired case with incomplete outputs and unequal resources.
 
-1. Read the [final report draft](reports/final-report.md).
+1. Read the PDFs of [analysis](reports/analysis.pdf), [verification](reports/verification.pdf) and [reflection](reports/reflection.pdf). Editable Markdown versions sit alongside them.
 2. Explore the [executed benchmark notebook](benchmark/human_benchmark.ipynb).
 3. Inspect the [scenario comparison and original outputs](reports/sample-comparison.md).
 4. Review [technical mistakes](mistakes.md), [source-data checks](reports/sample-checks.json) and [resource totals](reports/sample-resources.csv).
