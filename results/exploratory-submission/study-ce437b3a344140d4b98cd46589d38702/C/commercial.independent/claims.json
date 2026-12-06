@@ -1,8 +1,0 @@
-[
-  {
-    "statement": "No direct measure of customer reviews exists in the provided datasets.",
-    "script": "step-03.py",
-    "output": "step-03.stdout",
-    "evidence_line": "File: olist_order_items_dataset.csv\nHeaders: ['order_id', 'order_item_id', 'product_id', 'seller_id', 'price', 'freight_value']\nRows: 112650"
-  }
-]

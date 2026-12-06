@@ -1,4 +1,0 @@
-  File "<string>", line 17
-    print(f"products\nHeaders: {list(df_products.columns)}\nRows: {len(df_products)}\nSample data: {df_products.head().3}.to_dict()}\n")
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^
-SyntaxError: invalid syntax. Perhaps you forgot a comma?

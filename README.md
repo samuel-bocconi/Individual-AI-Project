@@ -1,87 +1,88 @@
 # The Blind Men and the Elephant
 
-Can AI analysts reconstruct a reliable business picture when each sees only part of the data?
+Can AI analysts reconstruct a reliable business picture when each sees only part of the data? This project investigates how fragmented information, communication and AI auditing affect autonomous business analytics using Olist Brazilian e-commerce data.
 
-This Business Analytics research project takes its inspiration from the parable of the blind men and the elephant. Three AI analysts receive different parts of the Olist Brazilian e-commerce dataset. They investigate the same question independently, then exchange findings under different communication rules. A fourth configuration gives one analyst all the information.
+The business question is: **what factors are associated with negative customer reviews, and what should Olist management prioritise investigating or improving?** The researcher originated the question and oversees design and verification. Codex is an implementation/checking tool; experimental agents run separately on local Qwen3 8B through Ollama.
 
-The research question is: **how do information fragmentation, communication structures and AI auditing affect the accuracy and reliability of autonomous business analytics?** The business investigation asks: **what factors are associated with negative customer reviews, and what should Olist management prioritise investigating or improving?**
-
-The researcher developed the question, oversaw the design and directed verification. Codex supported implementation, checking and report preparation. The experimental agents ran separately through local Ollama using Qwen3 8B. Codex was not an experimental agent.
-
-## How the experiment works
-
-Customer, Logistics and Commercial Analysts receive different permitted tables and columns. They share the same core analytical instructions, model and tools. Each chooses its own features, hypotheses, Python code and analytical methods. Docker enforces data access restrictions outside the model. Shared identifiers allow findings about the same orders to be exchanged.
+## Experiment
 
 | Condition | Information and communication |
 |---|---|
-| A: centralised | Three analysts submit independent findings to a Supervisor, which synthesises the conclusion and can request clarification. Analysts do not communicate directly. |
-| B: decentralised | Three analysts exchange findings, challenge one another and produce final positions. Disagreement is retained. |
-| C: decentralised with audit | B's process is followed by an Auditor review and an opportunity to correct the analysis. Preliminary and final conclusions are preserved separately. |
-| D: full information | One analyst investigates all nine tables independently, without a Supervisor or Auditor. |
+| A | Three restricted analysts submit findings to a Supervisor; clarification is routed through it. |
+| B | Three restricted analysts exchange evidence, challenge findings and draft/review a shared conclusion. |
+| C | B's process plus an Auditor, correction opportunity and separate final synthesis. |
+| D | One analyst receives all relevant tables, without collaboration or audit. |
 
-The workflow is explore, clean, engineer features, analyse, communicate/synthesise, verify, revise and report. The analytical choices remain open. System logs preserve observable actions and tool results separately from agents' stated decisions; they do not claim to record private model reasoning.
+Analysts share a core prompt, model and tools. They choose their features, hypotheses, cleaning and methods within an explicit Explore → Clean → Engineer → Analyse → Communicate/Synthesise → Verify → Revise → Report workflow. Docker enforces initial data boundaries. Later information exchange uses controlled, order-linked feature releases. Conclusions are observational; agreement or successful code execution is not proof of correctness.
 
-## Current results and limits
+## Status and reading order
 
-One exploratory run of each condition has been completed. The records contain genuine analyst errors, an incorrect Auditor criticism and a full-information analyst that failed to discover the available files. Communication corrected one percentage but also propagated unsupported claims. These observations do not establish which architecture is best: there is only one run per condition, different agent-selected outcome definitions, unequal total resources and a failed baseline discovery step.
-
-Separately implemented checks against original Olist data found a substantial descriptive association between late delivery and negative reviews. These researcher-side findings are distinguished from agent discoveries. The analysis is observational and does not establish causation. Verification was Codex-assisted and unblinded; neither the Auditor nor the checking code is treated as infallible.
-
-## A guide for readers
-
-| To understand… | Start with… |
-|---|---|
-| The business analysis and experiment outcomes | [Analysis](submission/course-submission/analysis.md), also available as [PDF](submission/course-submission/analysis.pdf) |
-| How claims were checked and what the failures taught us | [Verification and reflection](submission/course-submission/verification-and-reflection.md), also available as [PDF](submission/course-submission/verification-and-reflection.pdf) |
-| The research design and declared scope | [Research plan](plan.md) and [experiment method](docs/experiment-method.md) |
-| The tables, relationships and restricted views | [Data guide](docs/data-guide.md) and [column allowlists](config/olist-views.json) |
-| The evidence behind particular claims | [Reviewed claim register](submission/course-submission/claim-register.csv) and [mistake register](mistakes.md) |
-| How to run the system | [Local setup and reproduction instructions](docs/run-locally.md) |
-| Development choices, tests and unresolved problems | [Concise development record](docs/development-log.md) |
+The maintained implementation has completed engineering validation, with explicit analytical failures. Thirty-five offline tests and four actual Docker boundary checks pass. A real-model C trial completed all 21 report phases. The known-answer numerical test failed, and the multi-agent trial failed to integrate available information; do not treat the model as a verified analyst. No new Olist subsample, researcher benchmark or main A-D block has been run. Read [the validation summary](artifacts/validation-summary.json), [the method](docs/method.md), [the research plan](plan.md), and [confirmed technical mistakes](mistakes.md). The [development record](docs/development.md) explains the earlier approach and consolidation. The old implementation and reports are backed up outside this checkout, rather than maintained as a second system.
 
 ## Repository map
 
-| Location | Purpose |
+| Location | Responsibility |
 |---|---|
-| config/ | Question, model settings, resource limits and data-access policy |
-| prompts/ | Shared analyst instructions and separate Supervisor/Auditor instructions |
-| src/ | Data preparation, autonomous execution, communication, reporting and packaging |
-| worker/ | Docker environment for isolated Python execution |
-| tests/ | Offline regression tests and separately invoked synthetic prompt trials |
-| verification/ | Independent calculations and checks of analytical claims and archive integrity |
-| results/ | Actual execution records, submitted findings and independent verification outputs |
-| submission/course-submission/ | Final reports, reviewed claims, resource totals, test output and checksums |
-| docs/ | Method, data guide, reproduction instructions and development history |
-| data/raw/ | Untouched original Olist ZIP and nine CSVs, obtained separately |
-| data/derived/restricted/ | Prepared per-role views generated from the originals |
-| AGENTS.md | Standing development instructions; experimental agents receive prompts/ instead |
+| src/experiment.py | Main execution entry point and condition orchestration |
+| src/runtime.py, protocol.py, evidence.py | Local model/Python execution, authorised communication and evidence validation |
+| src/prepare_olist.py, isolation.py | Verified data preparation and worker boundaries |
+| src/archive.py | Compressed evidence export and hash/seal verification |
+| config/ and prompts/ | Research inputs, limits, table permissions and role instructions |
+| tests/ | Offline regressions and explicitly invoked synthetic/live-model checks |
+| artifacts/ | Readable validation summary, tests and one compressed audit bundle |
+| benchmark/ | Reserved for the approved researcher/Codex analysis and its outputs |
+| reports/ | Reserved for analysis, technical verification and personal reflection |
+| data/raw/ and data/derived/ | Untouched originals and generated views; local, excluded from Git |
+| results/ | Expanded run records; local, excluded from Git |
 
-## Inspecting the evidence
+Detailed logs are **preserved in the evidence ZIP**, not spread across thousands of Git files. Final benchmark and research outputs will be directly readable in their folders. A compressed bundle is a packaging choice, not a substitute for verification.
 
-The completed study is in [results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/](results/exploratory-submission/study-ce437b3a344140d4b98cd46589d38702/).
+## Setup and execution
 
-Within that folder, A/ through D/ contain initial findings, subsequent phases and final reports. Phase folders preserve model requests and visible responses, generated Python, actual stdout/stderr, execution events and decision records. communications.jsonl records evidence exchange; C/pre-audit.md preserves the preliminary conclusion. The verification/ subfolder contains original-data reference calculations and claim reviews. Manifests, source snapshots and hash seals support checks that the original records remain unchanged.
-
-To inspect a result, find its row in claim-register.csv, open the cited phase/script/output, then compare it with the independent reference and review explanation. The register includes successive versions and repeated assertions: its 51 rows are not 51 errors or independent observations.
-
-## What Git includes
-
-The frozen completed study, its preparation records and report calculation facts are eligible for version control. New run folders and most development runs are ignored by default to avoid mixing changing outputs with the fixed research record. Raw/derived datasets, model weights, credentials, the local environment and ZIP exports remain excluded.
-
-The local **evidence-and-source.zip** in submission/course-submission/ includes current code, documentation, the completed study and retained development/failed attempts. It is an additional submission/backup artifact and is not stored in Git. Attach it if submitting the full development history. The primary study evidence is also directly browsable in the repository once these changes are committed. Unpacking the ZIP provides the additional development records referenced in the reflection.
-
-## Running checks or a new investigation
-
-The recorded controller environment is Python 3.14.6. Offline tests use the standard library and Git; they do not call a model. From an environment created as described in the local instructions:
+Use Python 3.14.6 (the recorded controller environment), Git, Docker and Ollama. On a POSIX host:
 
 ```sh
+python3.14 -m venv --without-pip .venv
+docker build -t olist-analyst:current -f worker/Dockerfile .
+ollama pull qwen3:8b
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-[Saved test output](submission/course-submission/test-results.txt) records 25 passing tests. [Cleanup integrity checks](submission/course-submission/cleanup-checks.json) confirm the data, frozen experiment and final reports were unchanged during repository cleanup. Software tests establish specific engineering properties, not the correctness of every analytical conclusion.
+Start Docker and Ollama before live checks. The model tag can change; compare recorded model/image digests when repeating a run. Native macOS/Linux are the tested/intended controller interfaces; Windows requires an appropriate POSIX environment. The local model and worker depend on available memory. Model inference needs no provider API key, but consumes local compute.
 
-Running a new experiment additionally requires Docker, Ollama, the recorded model and the original Olist dataset. Follow [run-locally.md](docs/run-locally.md); each execution creates a fresh run and its new claims need independent verification. Repetitions and secondary Olist questions remain future work.
+Obtain the nine CSVs and their matching original ZIP from the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), and place them in data/raw/ with the archive named olist.zip. Original files are never modified. The dataset is published under CC BY-NC-SA 4.0; it is not redistributed here.
 
-## Dataset
+```sh
+.venv/bin/python -B src/prepare_olist.py
+.venv/bin/python -B src/experiment.py --preparation PREP-ID --preflight
+```
 
-[Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published under CC BY-NC-SA 4.0. Original files are not redistributed in Git or the evidence ZIP. Exact source fingerprints and preparation diagnostics are retained with the preparation records.
+Preparation prints its verified PREP-ID. Use that actual value. Preflight checks hashes and runtime metadata without inference. config/experiment.json deliberately has no default preparation: inputs must be selected explicitly. After the research block is approved, run all conditions or one separately:
+
+```sh
+.venv/bin/python -B src/experiment.py --preparation PREP-ID
+.venv/bin/python -B src/experiment.py --preparation PREP-ID --condition C
+```
+
+Each execution gets a fresh directory, contexts, source snapshots, actual model/tool records and usage totals. New outputs require independent checking; the runner does not manufacture verified conclusions. The professor can use the same eventual sample with a different method: its exact IDs, extraction rules and definitions will accompany it.
+
+## Engineering and audit checks
+
+Offline tests do not invoke a model. The commands below explicitly exercise the local services:
+
+```sh
+# Actual Docker boundaries and feature integration; synthetic data, zero model calls.
+.venv/bin/python -B tests/check_isolation.py
+# Actual local-model synthetic numerical and missing-outcome trials.
+.venv/bin/python -B tests/validate.py
+# Actual local-model synthetic communication/audit trial.
+.venv/bin/python -B tests/validate.py --flow
+```
+
+All synthetic outputs are excluded from Olist findings. See artifacts/validation-summary.json and artifacts/tests.txt for the completed checkpoint at this checkpoint. Verify the bundled record with:
+
+```sh
+.venv/bin/python -B src/archive.py verify artifacts/validation-evidence.zip
+```
+
+An AI Auditor is fallible. Verification compares claims with original data, executed outputs and separately checked calculations. The final submission will separate scenario analysis, technical errors/corrections and personal reflection. One run per condition cannot establish a general architecture ranking.

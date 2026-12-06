@@ -1,9 +1,0 @@
-{
-  "method": "Original reviews -> unique orders by order_id -> customers by customer_id.",
-  "before_review_records": 99224,
-  "matched_review_records": 99224,
-  "unmatched_review_records": 0,
-  "order_key_unique": true,
-  "customer_key_unique": true,
-  "reason": "Check the claimed broken customer linkage without reusing the agent's failed direct merge."
-}

@@ -1,3 +1,0 @@
-/data directory exists: ['olist_sellers_dataset.csv', 'product_category_name_translation.csv', 'olist_order_items_dataset.csv', 'olist_order_payments_dataset.csv', 'olist_products_dataset.csv']
-
-Error reading sample file: [Errno 2] No such file or directory: '/data/olist_order_reviews_dataset.csv'

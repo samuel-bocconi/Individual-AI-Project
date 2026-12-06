@@ -1,0 +1,70 @@
+{
+  "status": "engineering mechanics demonstrated; analytical accuracy/integration failures retained",
+  "ready_for_consolidation": true,
+  "analytical_reliability_confirmed": false,
+  "classification": "Synthetic engineering tests only; excluded from Olist research findings",
+  "current_model": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "think": false,
+    "num_ctx": 16384,
+    "num_predict": 3000
+  },
+  "offline_tests": 35,
+  "live_docker_boundary_probes": 4,
+  "live_released_feature_integration": "passed with empty raw-data view in synthesis worker",
+  "known_answer_case": {
+    "result": "failed",
+    "expected_return_orders": 3,
+    "expected_total_orders": 8,
+    "expected_fraction": 0.375,
+    "reported_fraction": 0.62,
+    "reported_return_orders": 5,
+    "demonstrated_cause": "Joined activity rows were counted as positive orders; the repeated check retained the unit error.",
+    "evidence": "results/development/model-validation-6bcc75833a2e4364b1965c5687fd221f/NUMERICAL/full.independent",
+    "independent_reference": "results/development/model-validation-6bcc75833a2e4364b1965c5687fd221f/review-670e76fd/independent-reference.json"
+  },
+  "missing_outcome_case": {
+    "result": "passed",
+    "finding": "Correctly recognised absent satisfaction measure; did not invent an association.",
+    "evidence": "results/development/model-validation-6bcc75833a2e4364b1965c5687fd221f/MISSING/full.independent"
+  },
+  "communication_audit_case": {
+    "completed_report_phases": 21,
+    "model_usage": {
+      "model_calls": 38,
+      "input_tokens": 138526,
+      "output_tokens": 22007,
+      "model_seconds": 1913.3575003719998,
+      "python_calls": 16,
+      "python_nonzero_or_limited": 4,
+      "reports": 21,
+      "unresolved": 0,
+      "feature_rejections": 0,
+      "phase_failures": 0
+    },
+    "feature_file_releases": 0,
+    "initial_freeze_preserved": true,
+    "pre_and_post_audit_preserved": true,
+    "analytical_result": "Correct rate 3/8, but no feature releases or demonstrated cross-domain calculation. The team/Auditor focused on absence of the target in other role tables rather than resolving the need to exchange order-linked evidence.",
+    "independent_reference": "results/development/model-validation-d8ee002113b34a26970ed10e65dc103c/review-f1138a4b/independent-reference.json",
+    "evidence": "results/development/model-validation-d8ee002113b34a26970ed10e65dc103c",
+    "information_scope_note": "Individual roles genuinely lacked the unshared row-level outcomes needed for direct association analysis. The full synthetic source can be linked on order_id, but that does not mean each actor had received the needed rows. This is a failure to request/release/integrate evidence, not proof that an association was calculable from every delivered packet."
+  },
+  "scope_limits": [
+    "A/B/D route tests are offline; the real-model multi-agent engineering trial exercised C.",
+    "A recorded check or successful replay is not a correctness verdict.",
+    "The real model did not use feature-file releases in this trial; the transport mechanism was demonstrated separately.",
+    "Earlier failed/superseded engineering attempts are retained and are not scored as research runs.",
+    "Engineering protocol files record base config; individual phase manifests record effective case overrides.",
+    "Wall-clock validation gaps exceed provider-reported inference time; neither is a controlled performance benchmark."
+  ],
+  "next_step": "Researcher review before sample, benchmark or Olist scenario execution.",
+  "subsample_created": false,
+  "benchmark_created": false,
+  "olist_research_runs_started": false,
+  "execution_sources_match_final_trial": true,
+  "historical_backup_saved_outside_repo": true,
+  "original_data_unchanged": true,
+  "checkpoint_completed_utc": "2026-12-06"
+}

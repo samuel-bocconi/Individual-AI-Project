@@ -1,4 +1,4 @@
-"""Trusted Stage 2 preparation. Only the baked, per-role CSVs reach workers."""
+"""Verified Olist preparation. Only the per-role CSV views reach workers."""
 import csv
 import hashlib
 import json
@@ -177,6 +177,7 @@ def prepare(root=ROOT):
                     "tables":profiles, "diagnostics":diagnostics,
                     "view_sha256":{str(p.relative_to(views)):digest(p) for p in views.glob("*/*.csv")}}
         (report / "profile.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        (views / "profile.json").write_text(json.dumps(manifest, indent=2) + "\n")
         views.rename(parent / run)
     print("Verified raw bytes and every projected cell:", run)
     return run

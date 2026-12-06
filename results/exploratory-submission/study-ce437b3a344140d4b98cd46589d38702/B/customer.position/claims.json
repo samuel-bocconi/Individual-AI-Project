@@ -1,8 +1,0 @@
-[
-  {
-    "statement": "1-star reviews account for 11.5% of all reviews",
-    "script": "customer.independent--step-04.py",
-    "output": "customer.independent--step-04.stdout",
-    "evidence_line": "review_score\n1    0.115133\n2    0.031756\n3    0.082430\n4    0.192917\n5    0.577763\nName: proportion, dtype: float64"
-  }
-]

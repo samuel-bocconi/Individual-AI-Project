@@ -1,0 +1,26 @@
+{
+  "kind": "experiments",
+  "question": "What factors are associated with negative customer reviews, and what should Olist management prioritise investigating or improving?",
+  "preparation": null,
+  "model": "qwen3:8b",
+  "image": "olist-analyst:current",
+  "seed": 42,
+  "think": false,
+  "options": {
+    "seed": 42,
+    "temperature": 0.2,
+    "num_ctx": 16384,
+    "num_predict": 3000
+  },
+  "initial_calls": 10,
+  "reply_calls": 4,
+  "packet_characters": 14000,
+  "protocol_version": 2,
+  "discussion_calls": 3,
+  "synthesis_calls": 3,
+  "audit_calls": 5,
+  "feature_bytes": 33554432,
+  "feature_rows": 200000,
+  "python_seconds": 60,
+  "operational_definitions": "Negative review means review_score <= 2. Use a review record as the outcome observation; preserve multiple reviews and state their weighting. Calendar-date late delivery means the actual customer delivery date is after the estimated delivery date. Missing timestamps are unknown, not automatically late or on time. Other definitions may be sensitivity checks, explicitly labelled. These definitions are shared across all conditions and the researcher benchmark."
+}

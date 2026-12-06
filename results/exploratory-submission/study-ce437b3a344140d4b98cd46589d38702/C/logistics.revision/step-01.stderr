@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "<string>", line 14, in <module>
-    if not reviews_df.empty:
-           ^^^^^^^^^^
-NameError: name 'reviews_df' is not defined. Did you mean: 'reviews_path'?
